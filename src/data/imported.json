@@ -1,0 +1,430 @@
+[
+  {
+    "slug": "clinic-management-system",
+    "title": {
+      "en": "Management system for a private medical center",
+      "es": "Sistema de gestión para un centro clínico privado"
+    },
+    "summary": {
+      "en": "Patient records, dynamic lab templates, billing and inventory for a private medical center, running in production.",
+      "es": "Expedientes, plantillas dinámicas de laboratorio, caja e inventario para un centro clínico privado, en producción."
+    },
+    "category": "freelance",
+    "code": "private",
+    "role": {
+      "en": "Backend developer in charge of security, deployment and maintenance",
+      "es": "Desarrollador backend a cargo de seguridad, despliegue y mantenimiento"
+    },
+    "stack": [
+      "Node.js",
+      "Express",
+      "Sequelize",
+      "PostgreSQL",
+      "JWT",
+      "React",
+      "Vite",
+      "Material UI",
+      "jsPDF",
+      "Docker",
+      "Docker Compose",
+      "Nginx",
+      "Cloudflare"
+    ],
+    "highlights": {
+      "en": [
+        "Security review of the whole system with critical findings fixed in production",
+        "Roles and permissions checked on every API route",
+        "133 lab templates loaded into production with a backup first",
+        "Installment billing, patient balances and 80 mm tickets",
+        "11 video tutorials and 11 PDF guides for the staff"
+      ],
+      "es": [
+        "Revisión de seguridad de todo el sistema con los hallazgos críticos corregidos en producción",
+        "Roles y permisos revisados en cada ruta de la API",
+        "133 plantillas de laboratorio cargadas en producción con respaldo previo",
+        "Cobros en cuotas, saldo por paciente y tickets de 80 mm",
+        "11 tutoriales en video y 11 guías en PDF para el personal"
+      ]
+    },
+    "links": {
+      "repo": null,
+      "demo": null,
+      "video": null
+    },
+    "images": [
+      "cover.png",
+      "architecture.en.svg",
+      "architecture.es.svg"
+    ],
+    "caseStudy": {
+      "en": "case.en.md",
+      "es": "case.es.md"
+    },
+    "status": "ready",
+    "year": 2026,
+    "media": [
+      {
+        "src": "/projects/clinic-management-system/cover.webp",
+        "srcSmall": "/projects/clinic-management-system/cover-800.webp",
+        "width": 1600,
+        "height": 900
+      }
+    ],
+    "caseHtml": {
+      "en": "<p>Freelance team project. 2026. The repository is private to the client, so this case study does not include source code or any data from the clinic.</p>\n<h2>The problem</h2>\n<p>A private medical center offering general medicine, dentistry and a clinical lab needed one system for patient records, consultations, dental history, lab results, inventory and the cash desk. Each staff member had to see only what their role allows, and lab results had to print in a clear and reliable format for patients.</p>\n<h2>The solution</h2>\n<p>A web application with a REST API and a PostgreSQL database, with configurable users, roles and permissions. The lab runs on dynamic templates, so the clinic can add a new test without touching code. The system is in production at the clinic.</p>\n<h2>My role</h2>\n<p>I worked on a small development team. I started on the backend and then took over security, the production deployment and maintenance. I also made frontend changes whenever a feature needed to be built end to end.</p>\n<ul>\n<li>Users, roles and permissions, with a permission check on every API route</li>\n<li>Dynamic lab templates and result entry</li>\n<li>Medical consultations, dental history and the patient record</li>\n<li>Audit and cash desk modules with daily closing</li>\n<li>Installment billing, patient balances and 80 mm ticket printing</li>\n<li>Inventory with categories and price per box</li>\n<li>Docker containers for the backend and the frontend</li>\n<li>Full security review of the system and fixes in order of severity</li>\n<li>Loading 133 lab test templates into production, with a backup first and a local test on a copy of the schema</li>\n<li>Lab report in table format, with multi-page PDF and dates without time zone drift</li>\n<li>11 videos and 11 PDF guides for the staff, recorded with synthetic data</li>\n</ul>\n<h2>Architecture</h2>\n<p><img src=\"/projects/clinic-management-system/architecture.en.svg\" alt=\"Architecture diagram\" width=\"1200\" height=\"820\" loading=\"lazy\" decoding=\"async\"></p>\n<p>Staff use a web app built with React. Requests go through a CDN with a firewall and then through an Nginx reverse proxy to the Express API. The API validates the session, role permissions, input data and the login attempt limit before reaching the services. The services use Sequelize on PostgreSQL and write sensitive actions to an audit table. Everything runs in Docker containers on a Linux server with daily backups.</p>\n<h2>Stack</h2>\n<p>Node.js, Express 5, Sequelize, PostgreSQL, JWT in a cookie, bcrypt, Helmet, express-rate-limit, express-validator, React 19, Vite, Material UI, jsPDF, Docker, Docker Compose, Nginx and Cloudflare.</p>\n<h2>Main features</h2>\n<ul>\n<li>Patient record with consultations, dentistry and results in a single view</li>\n<li>Lab with templates the clinic creates and orders without technical help</li>\n<li>Lab reports and the full patient record ready to print or download as PDF</li>\n<li>Cash desk with installment payments, outstanding balance, tickets and end of day closing</li>\n<li>Inventory with categories, prices and dispatches</li>\n<li>Dashboard with KPIs and a waiting list</li>\n<li>Menus and screens based on each user&#39;s permissions</li>\n<li>Patients cannot be deleted through the API, so their history is preserved</li>\n</ul>\n<h2>Quality</h2>\n<ul>\n<li>69 automated tests with the Node.js test runner covering security, patient records, inventory, balances and tickets</li>\n<li>Security tests check that sensitive routes require a session and the right permissions</li>\n<li>Security review with findings from critical to low severity and an ordered fix plan</li>\n<li>Every data change in production is tested locally first on a copy of the schema</li>\n<li>Lab results reviewed together with the clinic staff before printing real results</li>\n</ul>\n<h2>Deployments and maintenance</h2>\n<p>The system runs in containers with Docker Compose. The backend only receives traffic through the proxy and the CDN, and the key that signs sessions lives outside the code. Before each change I back up the server and the database, apply the change and verify that production runs the same version as the repository. The login attempt limit is counted per user so one mistake does not lock out the whole clinic. I provide ongoing maintenance with improvements the clinic asks for, such as installment billing and tickets.</p>\n<h2>Outcome</h2>\n<p>The system is in production at the clinic, with the security fixes applied, 133 lab templates loaded and the staff trained with video and PDF tutorials.</p>\n",
+      "es": "<p>Proyecto freelance en equipo. 2026. Repositorio privado del cliente, por eso este caso no incluye código fuente ni datos de la clínica.</p>\n<h2>El problema</h2>\n<p>Un centro clínico privado con medicina general, odontología y laboratorio clínico necesitaba un solo sistema para sus expedientes, consultas, historial dental, resultados de laboratorio, inventario y caja. Cada persona del equipo debía ver solo lo que le corresponde según su rol, y los resultados de laboratorio tenían que imprimirse con un formato claro y confiable para los pacientes.</p>\n<h2>La solución</h2>\n<p>Una aplicación web con una API REST y una base de datos PostgreSQL, con usuarios, roles y permisos configurables. El laboratorio funciona con plantillas dinámicas, de modo que la clínica puede crear un examen nuevo sin tocar código. El sistema está en producción en la clínica.</p>\n<h2>Mi rol</h2>\n<p>Trabajé en un equipo pequeño de desarrollo. Empecé en el backend y después llevé la seguridad, el despliegue en producción y el mantenimiento. También hice cambios de frontend cuando una función lo pedía de punta a punta.</p>\n<ul>\n<li>Usuarios, roles y permisos, con la revisión de permisos en cada ruta de la API</li>\n<li>Plantillas dinámicas de laboratorio y captura de resultados</li>\n<li>Consultas médicas, historial odontológico y expediente del paciente</li>\n<li>Módulos de auditoría y de caja con cierre diario</li>\n<li>Cobros en cuotas, saldo por paciente e impresión de tickets de 80 mm</li>\n<li>Inventario con categorías y precio por caja</li>\n<li>Contenedores con Docker para el backend y el frontend</li>\n<li>Revisión de seguridad completa del sistema y corrección de los hallazgos por orden de gravedad</li>\n<li>Carga de 133 plantillas de examen en producción, con respaldo previo y prueba local sobre una copia del esquema</li>\n<li>Reporte de laboratorio en tabla, con PDF de varias páginas y fechas sin desfase</li>\n<li>11 videos y 11 guías en PDF para el personal, grabados con datos ficticios</li>\n</ul>\n<h2>Arquitectura</h2>\n<p><img src=\"/projects/clinic-management-system/architecture.es.svg\" alt=\"Diagrama de arquitectura\" width=\"1200\" height=\"820\" loading=\"lazy\" decoding=\"async\"></p>\n<p>El personal usa una aplicación web hecha en React. Las peticiones pasan por una CDN con firewall y luego por un proxy inverso Nginx hasta la API en Express. La API valida la sesión, los permisos del rol, los datos de entrada y el límite de intentos antes de llegar a los servicios. Los servicios usan Sequelize sobre PostgreSQL y registran las acciones sensibles en una tabla de auditoría. Todo corre en contenedores Docker en un servidor Linux con respaldos diarios.</p>\n<h2>Stack</h2>\n<p>Node.js, Express 5, Sequelize, PostgreSQL, JWT en cookie, bcrypt, Helmet, express-rate-limit, express-validator, React 19, Vite, Material UI, jsPDF, Docker, Docker Compose, Nginx y Cloudflare.</p>\n<h2>Funciones principales</h2>\n<ul>\n<li>Expediente del paciente con consultas, odontología y resultados en una sola vista</li>\n<li>Laboratorio con plantillas que la clínica crea y ordena sin ayuda técnica</li>\n<li>Reportes de laboratorio y expediente completo listos para imprimir o descargar en PDF</li>\n<li>Caja con pagos en cuotas, saldo pendiente, tickets y cierre del día</li>\n<li>Inventario con categorías, precios y despachos</li>\n<li>Panel con indicadores y lista de espera</li>\n<li>Menú y pantallas según los permisos de cada usuario</li>\n<li>Los pacientes no se pueden eliminar desde la API, para conservar su historial</li>\n</ul>\n<h2>Calidad</h2>\n<ul>\n<li>69 pruebas automatizadas con el runner de pruebas de Node.js para seguridad, expedientes, inventario, saldos y tickets</li>\n<li>Las pruebas de seguridad comprueban que las rutas sensibles exigen sesión y permisos</li>\n<li>Revisión de seguridad con hallazgos de gravedad crítica a baja y un plan de corrección en orden</li>\n<li>Todo cambio de datos en producción se prueba antes en local sobre una copia del esquema</li>\n<li>Revisión de los resultados de laboratorio junto con el personal de la clínica antes de imprimir resultados reales</li>\n</ul>\n<h2>Despliegues y mantenimiento</h2>\n<p>El sistema corre en contenedores con Docker Compose. El backend solo recibe tráfico a través del proxy y la CDN, y la clave que firma las sesiones vive fuera del código. Antes de cada cambio se hace un respaldo del servidor y de la base de datos, se aplica el cambio y se verifica que producción corre la misma versión que el repositorio. El límite de intentos de inicio de sesión se cuenta por usuario para que un error no bloquee a toda la clínica. Doy mantenimiento continuo con mejoras que pide la clínica, como los cobros en cuotas y los tickets.</p>\n<h2>Resultado</h2>\n<p>El sistema está en producción en la clínica, con las correcciones de seguridad aplicadas, 133 plantillas de laboratorio cargadas y el personal capacitado con tutoriales en video y en PDF.</p>\n"
+    }
+  },
+  {
+    "slug": "cmi-dashboard",
+    "title": {
+      "en": "CMI objectives dashboard",
+      "es": "Panel de objetivos CMI"
+    },
+    "summary": {
+      "en": "React dashboard that tracks institutional objectives in an expandable tree grid with editable percentages, a detail view and a login flow.",
+      "es": "Panel en React que da seguimiento a objetivos institucionales en un árbol expandible con porcentajes editables, vista de detalle y flujo de inicio de sesión."
+    },
+    "category": "academic",
+    "code": "public",
+    "role": {
+      "en": "Frontend developer in a student team",
+      "es": "Desarrollador frontend en un equipo de estudiantes"
+    },
+    "team": {
+      "en": "Team project with classmates",
+      "es": "Proyecto en equipo con compañeros de clase"
+    },
+    "stack": [
+      "React",
+      "Vite",
+      "React Router",
+      "TanStack Table",
+      "JavaScript",
+      "CSS"
+    ],
+    "highlights": {
+      "en": [
+        "Set up the project, the first sidebar and the routing structure",
+        "Built the login page, the private route guard, the loading screen and the error handling",
+        "Added the editing behavior and the percentage calculation of the objectives tree grid",
+        "Created the objective detail view with nested routes"
+      ],
+      "es": [
+        "Configuré el proyecto, el primer menú lateral y la estructura de rutas",
+        "Construí la página de inicio de sesión, la protección de rutas privadas, la pantalla de carga y el manejo de errores",
+        "Agregué la edición y el cálculo de porcentajes del árbol de objetivos",
+        "Creé la vista de detalle de cada objetivo con rutas anidadas"
+      ]
+    },
+    "links": {
+      "repo": "https://github.com/Snaider777/CMI-main",
+      "demo": null,
+      "video": null
+    },
+    "images": [
+      "cover.png"
+    ],
+    "imageAlt": {
+      "en": [
+        "Dashboard with the sidebar and the objectives tree grid"
+      ],
+      "es": [
+        "Panel con el menú lateral y el árbol de objetivos"
+      ]
+    },
+    "status": "ready",
+    "year": 2025,
+    "media": [
+      {
+        "src": "/projects/cmi-dashboard/cover.webp",
+        "srcSmall": "/projects/cmi-dashboard/cover-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Dashboard with the sidebar and the objectives tree grid",
+          "es": "Panel con el menú lateral y el árbol de objetivos"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "ev",
+    "title": {
+      "en": "EV, a multi-user voice assistant for Windows",
+      "es": "EV, asistente de voz multiusuario para Windows"
+    },
+    "summary": {
+      "en": "Local-first voice assistant that wakes with \"Oye EV\", recognizes who is speaking and keeps separate memory, permissions and browser profiles for each person.",
+      "es": "Asistente de voz local que se activa con \"Oye EV\", reconoce quién habla y mantiene memoria, permisos y perfiles de navegador separados para cada persona."
+    },
+    "category": "personal",
+    "code": "public",
+    "role": {
+      "en": "Sole developer",
+      "es": "Desarrollador único"
+    },
+    "stack": [
+      "TypeScript",
+      "Node.js",
+      "Electron",
+      "Zod",
+      "SQLite (sql.js)",
+      "Vosk",
+      "whisper.cpp",
+      "Piper",
+      "Playwright",
+      "Chrome DevTools Protocol",
+      "Ollama",
+      "Vitest"
+    ],
+    "highlights": {
+      "en": [
+        "Voice loop with local wake word, whisper.cpp re-transcription and spoken answers that can be interrupted",
+        "Profiles with isolated memory, permissions and browser profiles, configured outside the code",
+        "Typed tool registry with risk levels so the language model never gets a shell",
+        "Brave automation for Spotify, Gemini and ChatGPT, plus file search on the Windows index",
+        "480 automated tests with mock providers and neutral data"
+      ],
+      "es": [
+        "Flujo de voz con activación local, retranscripción con whisper.cpp y respuestas habladas que se pueden interrumpir",
+        "Perfiles con memoria, permisos y perfiles de navegador aislados, configurados fuera del código",
+        "Registro de herramientas tipadas con niveles de riesgo para que el modelo de lenguaje nunca tenga una terminal",
+        "Automatización de Brave para Spotify, Gemini y ChatGPT, y búsqueda de archivos sobre el índice de Windows",
+        "480 pruebas automáticas con proveedores simulados y datos neutros"
+      ]
+    },
+    "links": {
+      "repo": "https://github.com/Snaider777/ev-voice-assistant",
+      "demo": null,
+      "video": null
+    },
+    "images": [
+      "cover.png",
+      "demo.gif",
+      "conversation.png",
+      "commands.png",
+      "architecture.en.svg",
+      "architecture.es.svg"
+    ],
+    "caseStudy": {
+      "en": "case.en.md",
+      "es": "case.es.md"
+    },
+    "status": "ready",
+    "year": 2026,
+    "imageAlt": {
+      "en": [
+        "EV cover with the assistant orb",
+        "Animated demo of the EV desktop window during a conversation",
+        "EV window showing a conversation with the assistant",
+        "EV window listing the voice commands",
+        "EV architecture diagram",
+        "EV architecture diagram in Spanish"
+      ],
+      "es": [
+        "Portada de EV con el orbe del asistente",
+        "Demostración animada de la ventana de EV durante una conversación",
+        "Ventana de EV con una conversación con el asistente",
+        "Ventana de EV con la lista de comandos de voz",
+        "Diagrama de arquitectura de EV en inglés",
+        "Diagrama de arquitectura de EV"
+      ]
+    },
+    "media": [
+      {
+        "src": "/projects/ev/cover.webp",
+        "srcSmall": "/projects/ev/cover-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "EV cover with the assistant orb",
+          "es": "Portada de EV con el orbe del asistente"
+        }
+      },
+      {
+        "src": "/projects/ev/conversation.webp",
+        "srcSmall": "/projects/ev/conversation-800.webp",
+        "width": 840,
+        "height": 1440,
+        "alt": {
+          "en": "EV window showing a conversation with the assistant",
+          "es": "Ventana de EV con una conversación con el asistente"
+        }
+      },
+      {
+        "src": "/projects/ev/commands.webp",
+        "srcSmall": "/projects/ev/commands-800.webp",
+        "width": 840,
+        "height": 1440,
+        "alt": {
+          "en": "EV window listing the voice commands",
+          "es": "Ventana de EV con la lista de comandos de voz"
+        }
+      }
+    ],
+    "caseHtml": {
+      "en": "<p>Personal project. 2026. The code is public for viewing, with all rights reserved.</p>\n<h2>The problem</h2>\n<p>Voice assistants on the PC either live in the cloud or serve a single person. At home, two people share the same computer, and each one wants the assistant to remember their own preferences, play their own playlist and keep their conversations private. I also wanted something that could do real work on Windows, such as opening projects, finding files and driving the browser, without handing a language model a shell.</p>\n<h2>The solution</h2>\n<p>EV runs in the background and wakes up with &quot;Oye EV&quot;. Each person tells it who they are, and from then on it uses that profile&#39;s memory, permissions, browser profile and voice settings. Speech is recognized locally with Vosk and refined with a local whisper.cpp server, and answers are spoken with Piper or the Windows voices. A small Electron window shows what EV is doing.</p>\n<h2>My role</h2>\n<p>Sole developer, from the specification to the desktop window.</p>\n<ul>\n<li>Engine in TypeScript with providers for the language model, speech recognition, text to speech and search, each with a mock for tests</li>\n<li>Profiles, sessions and memory isolated per user in SQLite, plus a shared space only when someone asks for it</li>\n<li>Tool registry where every tool declares a risk level, and a permission manager with SAFE, NORMAL and AUTONOMOUS modes per user</li>\n<li>Voice pipeline with wake word, end of sentence detection, interruption and transcript cleanup tuned on real recordings</li>\n<li>Browser control of Brave over the Chrome DevTools Protocol for Spotify, YouTube, Gemini and ChatGPT</li>\n<li>File search on top of the Windows Search index, and launchers for VS Code and Antigravity that never use a shell</li>\n<li>Electron window and tray connected to the engine over a local channel protected by a session token</li>\n<li>Release work, moving every personal detail into a local configuration that stays out of git</li>\n</ul>\n<h2>Architecture</h2>\n<p><img src=\"/projects/ev/architecture.en.svg\" alt=\"Architecture diagram\" width=\"1200\" height=\"790\" loading=\"lazy\" decoding=\"async\"></p>\n<h2>Results</h2>\n<ul>\n<li>480 automated tests in 54 files, all with mock providers and neutral data</li>\n<li>Running on my own PC, set up for two people with separate profiles</li>\n<li>The language model cannot run commands, only request typed tools that go through permissions</li>\n<li>Audio never touches the disk, and wake word and transcription run on the PC</li>\n</ul>\n<h2>What I learned</h2>\n<p>Short wake words are hard. &quot;EV&quot; is easy to mishear, so the useful work was in tuning corrections from real transcripts and giving each profile its own list of misheard spellings. Keeping the model behind typed tools made the assistant both safer and easier to test.</p>\n",
+      "es": "<p>Proyecto personal. 2026. El código es público para consulta, con todos los derechos reservados.</p>\n<h2>El problema</h2>\n<p>Los asistentes de voz en la PC viven en la nube o atienden a una sola persona. En casa dos personas comparten la misma computadora, y cada una quiere que el asistente recuerde sus preferencias, ponga su playlist y mantenga privadas sus conversaciones. También quería algo que hiciera trabajo real en Windows, como abrir proyectos, encontrar archivos y manejar el navegador, sin darle una terminal a un modelo de lenguaje.</p>\n<h2>La solución</h2>\n<p>EV corre en segundo plano y se activa con &quot;Oye EV&quot;. Cada persona le dice quién es y desde ese momento usa la memoria, los permisos, el perfil de navegador y la voz de ese perfil. La voz se reconoce en la PC con Vosk y se afina con un servidor local de whisper.cpp, y las respuestas se dicen con Piper o con las voces de Windows. Una ventana pequeña en Electron muestra lo que EV está haciendo.</p>\n<h2>Mi rol</h2>\n<p>Desarrollador único, desde la especificación hasta la ventana de escritorio.</p>\n<ul>\n<li>Motor en TypeScript con proveedores para el modelo de lenguaje, el reconocimiento de voz, la síntesis de voz y la búsqueda, cada uno con su versión simulada para las pruebas</li>\n<li>Perfiles, sesiones y memoria aislada por usuario en SQLite, con un espacio compartido solo cuando alguien lo pide</li>\n<li>Registro de herramientas donde cada una declara su nivel de riesgo, y un gestor de permisos con modos SAFE, NORMAL y AUTONOMOUS por usuario</li>\n<li>Flujo de voz con palabra de activación, detección de fin de frase, interrupción y limpieza de transcripciones ajustada con grabaciones reales</li>\n<li>Control de Brave con el protocolo de Chrome DevTools para Spotify, YouTube, Gemini y ChatGPT</li>\n<li>Búsqueda de archivos sobre el índice de Windows Search, y lanzadores de VS Code y Antigravity que nunca usan una terminal</li>\n<li>Ventana y bandeja en Electron conectadas al motor por un canal local protegido con un token de sesión</li>\n<li>Preparación de la versión pública, con todos los datos personales movidos a una configuración local que no entra a git</li>\n</ul>\n<h2>Arquitectura</h2>\n<p><img src=\"/projects/ev/architecture.es.svg\" alt=\"Diagrama de arquitectura\" width=\"1200\" height=\"790\" loading=\"lazy\" decoding=\"async\"></p>\n<h2>Resultados</h2>\n<ul>\n<li>480 pruebas automáticas en 54 archivos, todas con proveedores simulados y datos neutros</li>\n<li>Funciona en mi PC, configurado para dos personas con perfiles separados</li>\n<li>El modelo de lenguaje no puede ejecutar comandos, solo pedir herramientas tipadas que pasan por los permisos</li>\n<li>El audio nunca se guarda en disco, y la activación y la transcripción corren en la PC</li>\n</ul>\n<h2>Lo que aprendí</h2>\n<p>Las palabras de activación cortas son difíciles. &quot;EV&quot; se confunde con facilidad, así que el trabajo útil estuvo en ajustar correcciones con transcripciones reales y en darle a cada perfil su propia lista de variantes mal escuchadas. Tener el modelo detrás de herramientas tipadas hizo que el asistente fuera más seguro y más fácil de probar.</p>\n"
+    }
+  },
+  {
+    "slug": "muebleria-javafx",
+    "title": {
+      "en": "Furniture store desktop client",
+      "es": "Cliente de escritorio para una mueblería"
+    },
+    "summary": {
+      "en": "JavaFX desktop application with a sales dashboard, permission based modules and PDF reports, connected to a REST API.",
+      "es": "Aplicación de escritorio en JavaFX con panel de ventas, módulos según permisos y reportes en PDF, conectada a una API REST."
+    },
+    "category": "academic",
+    "code": "public",
+    "role": {
+      "en": "Developer of the dashboard and of the roles and permissions module",
+      "es": "Desarrollador del panel principal y del módulo de roles y permisos"
+    },
+    "team": {
+      "en": "Team of five students",
+      "es": "Equipo de cinco estudiantes"
+    },
+    "stack": [
+      "Java",
+      "JavaFX",
+      "Maven",
+      "JasperReports",
+      "Jackson",
+      "REST"
+    ],
+    "highlights": {
+      "en": [
+        "Built the dashboard with live counters and sales charts",
+        "Implemented the logic that shows each module only to users who hold the matching permission",
+        "Created the roles and permissions administration screen and its services",
+        "Added the modal that links employees to user accounts"
+      ],
+      "es": [
+        "Construí el panel principal con contadores en vivo y gráficas de ventas",
+        "Implementé la lógica que muestra cada módulo solo a quien tiene el permiso correspondiente",
+        "Creé la pantalla de administración de roles y permisos y sus servicios",
+        "Agregué el modal que une empleados con cuentas de usuario"
+      ]
+    },
+    "links": {
+      "repo": "https://github.com/Snaider777/Proyecto-final-desarrollo-2",
+      "demo": null,
+      "video": null
+    },
+    "images": [
+      "cover.png"
+    ],
+    "imageAlt": {
+      "en": [
+        "Main dashboard of the furniture store desktop application"
+      ],
+      "es": [
+        "Panel principal de la aplicación de escritorio de la mueblería"
+      ]
+    },
+    "status": "ready",
+    "year": 2025,
+    "media": [
+      {
+        "src": "/projects/muebleria-javafx/cover.webp",
+        "srcSmall": "/projects/muebleria-javafx/cover-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Main dashboard of the furniture store desktop application",
+          "es": "Panel principal de la aplicación de escritorio de la mueblería"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "uso-website",
+    "title": {
+      "en": "Universidad de Sonsonate website",
+      "es": "Sitio web de la Universidad de Sonsonate"
+    },
+    "summary": {
+      "en": "Responsive institutional site with an academic offer filter, a partner agreements carousel and a virtual campus tour, built by a student team.",
+      "es": "Sitio institucional responsivo con filtro de oferta académica, carrusel de convenios y recorrido virtual por el campus, hecho por un equipo de estudiantes."
+    },
+    "category": "academic",
+    "code": "public",
+    "role": {
+      "en": "Frontend developer in a student team",
+      "es": "Desarrollador frontend en un equipo de estudiantes"
+    },
+    "team": {
+      "en": "Team project with classmates",
+      "es": "Proyecto en equipo con compañeros de clase"
+    },
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Keen Slider",
+      "JavaScript"
+    ],
+    "highlights": {
+      "en": [
+        "Wrote the first version of the site, from the navigation bar to the mission, vision and history section",
+        "Built the academic offer slider with a program filter and an animated card grid",
+        "Created the virtual campus tour components for the campus, the laboratories and the map",
+        "Organized the components by page and integrated the hero video and the social buttons"
+      ],
+      "es": [
+        "Escribí la primera versión del sitio, desde la barra de navegación hasta la sección de misión, visión e historia",
+        "Construí el slider de oferta académica con filtro por programa y cuadrícula animada",
+        "Creé los componentes del recorrido virtual del campus, los laboratorios y el mapa",
+        "Organicé los componentes por página e integré el video de portada y los botones sociales"
+      ]
+    },
+    "links": {
+      "repo": "https://github.com/Snaider777/universidadsonsonate",
+      "demo": null,
+      "video": null
+    },
+    "images": [
+      "cover.png",
+      "convenios.png"
+    ],
+    "imageAlt": {
+      "en": [
+        "Academic offer section with a program filter and an animated grid",
+        "Partner agreements carousel and footer of the site"
+      ],
+      "es": [
+        "Sección de oferta académica con filtro por programa y cuadrícula animada",
+        "Carrusel de convenios y pie de página del sitio"
+      ]
+    },
+    "status": "ready",
+    "year": 2025,
+    "media": [
+      {
+        "src": "/projects/uso-website/cover.webp",
+        "srcSmall": "/projects/uso-website/cover-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Academic offer section with a program filter and an animated grid",
+          "es": "Sección de oferta académica con filtro por programa y cuadrícula animada"
+        }
+      },
+      {
+        "src": "/projects/uso-website/convenios.webp",
+        "srcSmall": "/projects/uso-website/convenios-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Partner agreements carousel and footer of the site",
+          "es": "Carrusel de convenios y pie de página del sitio"
+        }
+      }
+    ]
+  }
+]
