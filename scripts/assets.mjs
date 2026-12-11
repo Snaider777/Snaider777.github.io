@@ -10,11 +10,12 @@ const pub = join(root, 'public')
 const site = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'))
 mkdirSync(join(pub, 'img'), { recursive: true })
 
-// Foto: recorte cuadrado centrado en el rostro (la original mide 591 x 464).
-const crop = sharp(join(root, 'assets/foto.png')).extract({ left: 112, top: 0, width: 400, height: 400 })
-await crop.clone().resize(320).webp({ quality: 82 }).toFile(join(pub, 'img/snaider-320.webp'))
-await crop.clone().webp({ quality: 82 }).toFile(join(pub, 'img/snaider-400.webp'))
-await crop.clone().jpeg({ quality: 84, mozjpeg: true }).toFile(join(pub, 'img/snaider-400.jpg'))
+// Foto: recorte cuadrado con cabeza y hombros. assets/foto.png ya tiene sus proporciones reales
+// (410 x 464). La de los CV viejos venía estirada a lo ancho y se corrigió antes de copiarla aquí.
+const crop = sharp(join(root, 'assets/foto.png')).extract({ left: 15, top: 0, width: 380, height: 380 }).resize(400, 400, { kernel: 'lanczos3' })
+await crop.clone().resize(320).webp({ quality: 85 }).toFile(join(pub, 'img/snaider-320.webp'))
+await crop.clone().webp({ quality: 85 }).toFile(join(pub, 'img/snaider-400.webp'))
+await crop.clone().jpeg({ quality: 86, mozjpeg: true }).toFile(join(pub, 'img/snaider-400.jpg'))
 
 // Íconos a partir del SVG.
 const svg = readFileSync(join(pub, 'favicon.svg'))

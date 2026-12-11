@@ -138,7 +138,7 @@ body { font-family: 'Century Gothic', 'Segoe UI', Arial, sans-serif; color: #2b2
 .hoja { display: flex; width: 210mm; height: 297mm; overflow: hidden; }
 .lateral { width: 70mm; background: #ececec; padding: 12mm 7mm 10mm 8mm; }
 .principal { flex: 1; padding: 9mm 11mm 8mm 9mm; }
-.foto { width: 46mm; height: 46mm; border-radius: 50%; border: 2.2mm solid #8fafd1; background: url('data:image/png;base64,FOTO') center 22% / cover; margin: 0 auto 6mm; }
+.foto { width: 46mm; height: 46mm; border-radius: 50%; border: 2.2mm solid #8fafd1; background: url('data:image/png;base64,FOTO') 50% 12% / 150% auto; margin: 0 auto 6mm; }
 h1 { font-weight: 400; font-size: 19pt; line-height: 1.1; letter-spacing: .3pt; color: #1f1f1f; }
 .titulo { font-size: 10pt; color: #4f81bd; margin: 1.6mm 0 3.5mm; font-weight: 600; }
 h2 { font-size: 10.5pt; color: #4f81bd; margin: 5mm 0 1.8mm; letter-spacing: .4pt; }
