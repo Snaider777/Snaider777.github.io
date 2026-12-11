@@ -269,6 +269,151 @@
     }
   },
   {
+    "slug": "memorama",
+    "title": {
+      "en": "Memorama, a memory card game for Android",
+      "es": "Memorama, juego de memoria para Android"
+    },
+    "summary": {
+      "en": "Kotlin memory game with accounts, a timed solo mode with leaderboard and personal bests, and a seven round local tournament for two players. Cards come from an internal REST style API that works offline.",
+      "es": "Juego de memoria en Kotlin con cuentas, modo un jugador contra el reloj con tabla de posiciones y récord personal, y un torneo local de siete rondas para dos jugadores. Las cartas llegan desde una API interna al estilo REST que funciona sin internet."
+    },
+    "category": "personal",
+    "code": "public",
+    "role": {
+      "en": "Developer of the app in this repository, from the first complete version to the polish after the course",
+      "es": "Desarrollador de la app de este repositorio, desde la primera versión completa hasta las mejoras posteriores al curso"
+    },
+    "team": {
+      "en": "Class project by a team of five students",
+      "es": "Proyecto de clase de un equipo de cinco estudiantes"
+    },
+    "stack": [
+      "Kotlin",
+      "Android SDK",
+      "Material Design 3",
+      "ViewBinding",
+      "SQLite",
+      "Retrofit",
+      "OkHttp",
+      "Gson",
+      "Glide",
+      "JUnit 4",
+      "Gradle Kotlin DSL"
+    ],
+    "highlights": {
+      "en": [
+        "Game rules written as plain Kotlin, separate from the Activities and covered by 46 unit tests",
+        "OkHttp interceptor that answers GET /api/cartas from a JSON catalog with real HTTP status codes, so the app keeps a client and server shape while running offline",
+        "Board layout engine that picks the column count giving the largest card, so up to 30 cards fit on screen without scrolling",
+        "Accounts with PBKDF2 password hashing, a remembered session and records stored in SQLite with a JOIN based leaderboard",
+        "Seven round two player mode with a random first turn, extra turn on every pair and a round summary",
+        "Material 3 theme built from the colors of the original deck, with 3D card flips and staggered dealing"
+      ],
+      "es": [
+        "Reglas del juego en Kotlin puro, separadas de las Activities y cubiertas por 46 pruebas unitarias",
+        "Interceptor de OkHttp que responde GET /api/cartas desde un catálogo JSON con códigos HTTP reales, así la app conserva la forma cliente y servidor sin internet",
+        "Cálculo del tablero que elige el número de columnas con la carta más grande, así caben hasta 30 cartas sin desplazamiento",
+        "Cuentas con contraseñas en hash PBKDF2, sesión recordada y récords en SQLite con una tabla de posiciones basada en JOIN",
+        "Modo de dos jugadores en siete rondas con turno inicial sorteado, turno extra por cada pareja y resumen de ronda",
+        "Tema Material 3 creado con los colores del mazo propio, con volteo 3D de cartas y reparto escalonado"
+      ]
+    },
+    "links": {
+      "repo": "https://github.com/Snaider777/memorama",
+      "demo": null,
+      "video": null
+    },
+    "images": [
+      "cover.png",
+      "gameplay.gif",
+      "board-hard.png",
+      "difficulty.png",
+      "leaderboard.png",
+      "round-summary.png"
+    ],
+    "imageAlt": {
+      "en": [
+        "Memorama cover with three phone screens of the game",
+        "Animated round of the two player mode",
+        "Hard board with 30 cards in progress",
+        "Difficulty picker showing the personal best for each level",
+        "Leaderboard for the easy level",
+        "Summary dialog at the end of a two player round"
+      ],
+      "es": [
+        "Portada de Memorama con tres pantallas del juego",
+        "Ronda animada del modo de dos jugadores",
+        "Tablero difícil de 30 cartas en juego",
+        "Selector de dificultad con el récord personal de cada nivel",
+        "Tabla de posiciones del nivel fácil",
+        "Resumen al terminar una ronda de dos jugadores"
+      ]
+    },
+    "caseStudy": {
+      "en": "case.en.md",
+      "es": "case.es.md"
+    },
+    "status": "ready",
+    "year": 2026,
+    "media": [
+      {
+        "src": "/projects/memorama/cover.webp",
+        "srcSmall": "/projects/memorama/cover-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Memorama cover with three phone screens of the game",
+          "es": "Portada de Memorama con tres pantallas del juego"
+        }
+      },
+      {
+        "src": "/projects/memorama/board-hard.webp",
+        "srcSmall": "/projects/memorama/board-hard-800.webp",
+        "width": 540,
+        "height": 1200,
+        "alt": {
+          "en": "Hard board with 30 cards in progress",
+          "es": "Tablero difícil de 30 cartas en juego"
+        }
+      },
+      {
+        "src": "/projects/memorama/difficulty.webp",
+        "srcSmall": "/projects/memorama/difficulty-800.webp",
+        "width": 540,
+        "height": 1200,
+        "alt": {
+          "en": "Difficulty picker showing the personal best for each level",
+          "es": "Selector de dificultad con el récord personal de cada nivel"
+        }
+      },
+      {
+        "src": "/projects/memorama/leaderboard.webp",
+        "srcSmall": "/projects/memorama/leaderboard-800.webp",
+        "width": 540,
+        "height": 1200,
+        "alt": {
+          "en": "Leaderboard for the easy level",
+          "es": "Tabla de posiciones del nivel fácil"
+        }
+      },
+      {
+        "src": "/projects/memorama/round-summary.webp",
+        "srcSmall": "/projects/memorama/round-summary-800.webp",
+        "width": 540,
+        "height": 1200,
+        "alt": {
+          "en": "Summary dialog at the end of a two player round",
+          "es": "Resumen al terminar una ronda de dos jugadores"
+        }
+      }
+    ],
+    "caseHtml": {
+      "en": "<p>Personal project that started as the final project of a mobile development course, built by a team of five. 2026. The code is public for viewing, with all rights reserved.</p>\n<h2>The problem</h2>\n<p>The course asked for a memory game with accounts, a timed solo mode with records, a local two player mode with rounds that grow in difficulty, and cards loaded from an API. Public image APIs made the game depend on the network and gave cards with no visual identity, and a board of 30 cards had to fit on a phone screen without scrolling.</p>\n<h2>The solution</h2>\n<p>Memorama uses an original deck of numbered cards from 2 to 20. The cards are served by an internal API. Retrofit calls <code>GET /api/cartas</code> and an OkHttp interceptor answers from a JSON catalog in the app assets, with the same status codes a real server would return. The game works offline and the client code stays the same as with a remote backend.</p>\n<p>Players sign up with email and password, play solo on three levels or face a friend in a seven round tournament on the same phone, and compare times on a leaderboard.</p>\n<h2>My part</h2>\n<p>Memorama was a class project for a team of five students. Every commit in the repository comes from my account, and following that history this is what I built.</p>\n<ul>\n<li>Game rules in plain Kotlin (<code>PartidaMemoria</code>, <code>ReglasJuego</code>) with no Android imports, so turns, pairs, moves and rounds are tested on the JVM</li>\n<li>A board layout engine that tries every column count and keeps the one that gives the largest card at a 3 by 4 ratio</li>\n<li>The internal card API with its interceptor, error handling and tests for every status code</li>\n<li>SQLite storage with users and records linked by a foreign key, a JOIN based top ten per level and a personal best query</li>\n<li>PBKDF2 password hashing with a random salt and constant time comparison, plus a session remembered until sign out</li>\n<li>A Material 3 theme taken from the deck colors, a difficulty bottom sheet with personal bests, 3D flips and a highlight for the active player</li>\n<li>The README, screenshots and gameplay GIF recorded on the Android emulator</li>\n</ul>\n<h2>Architecture</h2>\n<p>Three layers. The Activities render state and handle taps. The game layer holds the rules. The data layer owns the card repository, the internal API and SQLite. Each layer only talks to the one below it.</p>\n<h2>Results</h2>\n<ul>\n<li>46 unit tests in seven classes, all passing</li>\n<li>Full games of both modes played on an Android 8.0 emulator, the minimum supported version</li>\n<li>Boards of 6 to 30 cards fit on screen without scrolling</li>\n</ul>\n<h2>What I learned</h2>\n<p>Keeping the rules out of the Activities paid off twice. It made the logic easy to test, and it let the card source change from a public image API to the internal catalog without touching the interface.</p>\n",
+      "es": "<p>Proyecto personal que nació como proyecto final de un curso de desarrollo móvil, hecho por un equipo de cinco. 2026. El código es público para consulta, con todos los derechos reservados.</p>\n<h2>El problema</h2>\n<p>El curso pedía un juego de memoria con cuentas, un modo un jugador contra el reloj con récords, un modo local de dos jugadores con rondas cada vez más difíciles y cartas cargadas desde una API. Las APIs públicas de imágenes hacían que el juego dependiera de la red y daban cartas sin identidad visual, y un tablero de 30 cartas tenía que caber en la pantalla del teléfono sin desplazamiento.</p>\n<h2>La solución</h2>\n<p>Memorama usa un mazo propio de cartas numeradas del 2 al 20. Las cartas se sirven con una API interna. Retrofit llama a <code>GET /api/cartas</code> y un interceptor de OkHttp responde desde un catálogo JSON guardado en los assets de la app, con los mismos códigos que daría un servidor real. El juego funciona sin internet y el código del cliente queda igual que con un backend remoto.</p>\n<p>Cada jugador se registra con correo y contraseña, juega solo en tres niveles o se enfrenta a otra persona en un torneo de siete rondas en el mismo teléfono, y compara sus tiempos en la tabla de posiciones.</p>\n<h2>Mi parte</h2>\n<p>Memorama fue un proyecto de clase de un equipo de cinco estudiantes. Todos los commits del repositorio salen de mi cuenta y, según ese historial, esto es lo que construí.</p>\n<ul>\n<li>Reglas del juego en Kotlin puro (<code>PartidaMemoria</code>, <code>ReglasJuego</code>) sin dependencias de Android, así los turnos, parejas, movimientos y rondas se prueban en la JVM</li>\n<li>Un cálculo de tablero que prueba todas las columnas posibles y se queda con la que da la carta más grande en proporción 3 a 4</li>\n<li>La API interna de cartas con su interceptor, manejo de errores y pruebas para cada código de respuesta</li>\n<li>Almacenamiento en SQLite con usuarios y récords unidos por llave foránea, los diez mejores por nivel con un JOIN y una consulta del récord personal</li>\n<li>Contraseñas en hash PBKDF2 con sal aleatoria y comparación en tiempo constante, más una sesión que se recuerda hasta cerrarla</li>\n<li>Un tema Material 3 tomado de los colores del mazo, una hoja inferior para elegir dificultad con el récord personal, volteo 3D y resaltado del jugador en turno</li>\n<li>El README, las capturas y el GIF del juego grabados en el emulador de Android</li>\n</ul>\n<h2>Arquitectura</h2>\n<p>Tres capas. Las Activities muestran el estado y reciben los toques. La capa de juego guarda las reglas. La capa de datos maneja el repositorio de cartas, la API interna y SQLite. Cada capa solo habla con la de abajo.</p>\n<h2>Resultados</h2>\n<ul>\n<li>46 pruebas unitarias en siete clases, todas pasan</li>\n<li>Partidas completas de ambos modos jugadas en un emulador con Android 8.0, la versión mínima soportada</li>\n<li>Tableros de 6 a 30 cartas caben en pantalla sin desplazamiento</li>\n</ul>\n<h2>Lo que aprendí</h2>\n<p>Sacar las reglas de las Activities sirvió dos veces. Hizo la lógica fácil de probar y permitió cambiar el origen de las cartas, de una API pública de imágenes al catálogo interno, sin tocar la interfaz.</p>\n"
+    }
+  },
+  {
     "slug": "muebleria-javafx",
     "title": {
       "en": "Furniture store desktop client",
