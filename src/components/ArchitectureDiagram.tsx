@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { ArchitectureLayer, Lang } from '../data/types'
 
 /**
@@ -6,18 +7,19 @@ import type { ArchitectureLayer, Lang } from '../data/types'
  */
 export function ArchitectureDiagram({ layers, lang, label }: { layers: ArchitectureLayer[]; lang: Lang; label: string }) {
   return (
-    <figure className="rounded-2xl border border-border bg-card p-4 sm:p-6">
-      <ol aria-label={label} className="flex flex-col items-stretch gap-0 md:flex-row md:items-stretch">
+    <figure data-reveal="" data-kind="flow">
+      <ol role="list" aria-label={label} className="flex flex-col items-stretch md:flex-row">
         {layers.map((layer, i) => (
-          <li key={layer.label.en} className="flex flex-col items-stretch md:flex-1 md:flex-row md:items-center">
-            <div className="flex-1 rounded-xl border border-border bg-bg p-4">
-              <p className="font-mono text-xs text-muted-fg">
-                <span aria-hidden="true">{String(i + 1).padStart(2, '0')} </span>
-                <span className="font-sans text-sm font-semibold text-fg">{layer.label[lang]}</span>
-              </p>
-              <ul className="mt-3 flex flex-wrap gap-1.5">
+          <li
+            key={layer.label.en}
+            style={{ '--i': i } as CSSProperties}
+            className="flex flex-col items-stretch md:flex-1 md:flex-row md:items-center"
+          >
+            <div className="flow-node flex-1 rounded-[0.625rem] border border-border border-t-accent border-t-2 bg-card p-4 md:h-full">
+              <p className="title text-base">{layer.label[lang]}</p>
+              <ul className="label mt-3 flex flex-wrap gap-1.5 text-sm">
                 {(Array.isArray(layer.items) ? layer.items : layer.items[lang]).map((it) => (
-                  <li key={it} className="rounded-md bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
+                  <li key={it} className="rounded bg-accent-soft px-2 py-0.5 font-medium text-accent">
                     {it}
                   </li>
                 ))}
@@ -28,9 +30,17 @@ export function ArchitectureDiagram({ layers, lang, label }: { layers: Architect
                 aria-hidden="true"
                 focusable="false"
                 viewBox="0 0 24 24"
-                className="mx-auto my-1 size-6 shrink-0 rotate-90 text-muted-fg md:mx-1 md:my-0 md:rotate-0"
+                className="flow-arrow mx-auto my-1 size-6 shrink-0 rotate-90 text-ember md:mx-1 md:my-0 md:rotate-0"
               >
-                <path d="M4 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M4 12h14m-5-5 5 5-5 5"
+                  pathLength={1}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             )}
           </li>

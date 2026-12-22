@@ -1,97 +1,100 @@
+import type { CSSProperties } from 'react'
 import { Download, MapPin } from 'lucide-react'
 import type { Lang } from '../data/types'
 import { certifications, education, experience, profile, skills, spokenLanguages } from '../data/profile'
 import { dict } from '../i18n'
 import { SITE } from '../config'
 import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons'
+import { ContourMap } from '../components/ContourMap'
 import { ProjectsSection } from '../components/Projects'
+import { SectionHeading } from '../components/SectionHeading'
 
-const btnBase =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors'
-const btnPrimary = `${btnBase} bg-accent-btn text-on-accent hover:opacity-90`
-const btnSecondary = `${btnBase} border border-border bg-card text-fg hover:bg-muted`
-
-function SectionHeading({ id, index, title }: { id: string; index: string; title: string }) {
-  return (
-    <>
-      <p className="font-mono text-sm text-accent">{index}</p>
-      <h2 id={id} className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-        {title}
-      </h2>
-    </>
-  )
-}
+const order = (i: number) => ({ '--i': i }) as CSSProperties
 
 function Hero({ lang }: { lang: Lang }) {
   const t = dict[lang]
+  const otherLang = lang === 'en' ? 'es' : 'en'
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-border">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_80%_-10%,var(--accent-soft),transparent_70%)] opacity-70"
-      />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_auto] lg:gap-16">
-        <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-sm font-medium text-ok">
-            <span className="relative flex size-2" aria-hidden="true">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-ok opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2 rounded-full bg-ok" />
+    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+      <div className="mx-auto grid max-w-6xl items-center gap-x-16 gap-y-8 px-4 pt-10 pb-20 sm:px-6 sm:pt-14 lg:min-h-[min(46rem,calc(100svh-4rem))] lg:grid-cols-[1fr_auto] lg:py-16">
+        <div className="relative max-w-2xl">
+          <h1 id="hero-title" className="display text-[clamp(2.75rem,13vw,6.25rem)]">
+            <span className="block overflow-hidden">
+              <span className="enter-line block">Snaider</span>
+            </span>{' '}
+            <span className="-mt-[0.06em] block overflow-hidden pt-[0.02em] pb-[0.04em]">
+              <span className="enter-line block" style={order(1)}>
+                Granadino
+              </span>
             </span>
-            {t.available}
-          </p>
-          <h1 id="hero-title" className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-            Snaider Granadino
           </h1>
-          <p className="mt-3 text-lg font-medium text-accent sm:text-xl">{profile.title[lang]}</p>
-          <p className="mt-6 text-lg leading-relaxed text-muted-fg text-pretty">{profile.tagline[lang]}</p>
-          <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted-fg">
-            <MapPin className="size-4" aria-hidden="true" />
-            {profile.location[lang]}
-          </p>
+          <p className="enter-text title mt-5 text-xl text-accent sm:text-2xl">{profile.title[lang]}</p>
+          <p className="enter-text mt-5 max-w-xl text-lg leading-relaxed text-pretty text-muted-fg">{profile.tagline[lang]}</p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={SITE.cv[lang]} className={btnPrimary} download>
+          <div className="enter mt-8 flex flex-wrap gap-3" style={order(2)}>
+            <a href={SITE.cv[lang]} className="btn btn-primary" download>
               <Download className="size-4" aria-hidden="true" />
               {t.downloadCv}
               <span className="sr-only"> ({lang === 'en' ? t.cvEn : t.cvEs}, PDF)</span>
             </a>
-            <a href={SITE.linkedin} className={btnSecondary} rel="me">
+            <a href={SITE.linkedin} className="btn btn-secondary" rel="me">
               <LinkedInIcon className="size-4" />
               LinkedIn
             </a>
-            <a href={SITE.github} className={btnSecondary} rel="me">
+            <a href={SITE.github} className="btn btn-secondary" rel="me">
               <GitHubIcon className="size-4" />
               GitHub
             </a>
           </div>
-          <p className="mt-4 text-sm text-muted-fg">
+          <p className="enter mt-1" style={order(3)}>
             <a
-              href={SITE.cv[lang === 'en' ? 'es' : 'en']}
+              href={SITE.cv[otherLang]}
               download
-              hrefLang={lang === 'en' ? 'es' : 'en'}
-              className="underline decoration-border underline-offset-4 hover:text-fg hover:decoration-fg"
+              hrefLang={otherLang}
+              className="inline-flex min-h-11 items-center text-[0.9375rem] text-muted-fg underline decoration-border decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
             >
               {lang === 'en' ? t.cvEs : t.cvEn} (PDF)
             </a>
           </p>
+
+          <ul role="list" className="enter mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]" style={order(4)}>
+            <li className="inline-flex items-center gap-2.5 font-semibold text-ok">
+              <span className="relative flex size-2.5" aria-hidden="true">
+                <span className="beacon absolute inset-0 rounded-full bg-ok" />
+                <span className="relative size-2.5 rounded-full bg-ok" />
+              </span>
+              {t.available}
+            </li>
+            <li className="inline-flex items-center gap-2 text-muted-fg">
+              <MapPin className="size-4" aria-hidden="true" />
+              {profile.location[lang]}
+            </li>
+          </ul>
         </div>
 
-        <div className="mx-auto lg:mx-0">
-          <div className="relative size-56 sm:size-72">
-            <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] border border-border bg-card/60 rotate-3" />
-            <picture>
-              <source type="image/webp" srcSet="/img/snaider-320.webp 320w, /img/snaider-400.webp 400w" sizes="(min-width: 640px) 288px, 224px" />
-              <img
-                src="/img/snaider-400.jpg"
-                width={400}
-                height={400}
-                alt={t.photoAlt}
-                fetchPriority="high"
-                decoding="async"
-                className="relative size-full rounded-[1.75rem] border border-border object-cover shadow-xl shadow-black/10"
-              />
-            </picture>
+        {/* La foto ocupa la cima del relieve. En móvil va antes del nombre solo a la vista. */}
+        <div className="relative -order-1 size-32 sm:size-44 lg:order-none lg:mr-6 lg:size-72">
+          <div className="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[555.6%] -translate-x-1/2 -translate-y-1/2">
+            <div className="hero-drift [mask-image:radial-gradient(closest-side,#000_40%,transparent)] lg:[mask-image:radial-gradient(farthest-side,#000_30%,transparent_92%)]">
+              <ContourMap className="contour-load w-full" />
+            </div>
           </div>
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/img/snaider-320.webp 320w, /img/snaider-400.webp 400w"
+              sizes="(min-width: 1024px) 288px, (min-width: 640px) 176px, 128px"
+            />
+            <img
+              src="/img/snaider-400.jpg"
+              width={400}
+              height={400}
+              alt={t.photoAlt}
+              fetchPriority="high"
+              decoding="async"
+              className="enter-photo size-full rounded-full object-cover"
+            />
+          </picture>
         </div>
       </div>
     </section>
@@ -100,15 +103,21 @@ function Hero({ lang }: { lang: Lang }) {
 
 function About({ lang }: { lang: Lang }) {
   const t = dict[lang]
+  const [lead, ...rest] = profile.about[lang]
   return (
-    <section id="about" aria-labelledby="about-title" className="border-t border-border bg-card py-20 sm:py-24">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr]">
-        <div>
-          <SectionHeading id="about-title" index="02" title={t.aboutTitle} />
+    <section id="about" tabIndex={-1} aria-labelledby="about-title" className="bg-card py-20 sm:py-28">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-12">
+        <div className="self-start lg:sticky lg:top-28">
+          <SectionHeading id="about-title" title={t.aboutTitle} />
         </div>
-        <div className="space-y-5 text-lg leading-relaxed text-muted-fg">
-          {profile.about[lang].map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
+        <div className="space-y-6 text-lg leading-relaxed text-pretty text-muted-fg">
+          <p data-reveal="" className="text-xl leading-relaxed text-fg sm:text-2xl sm:leading-normal">
+            {lead}
+          </p>
+          {rest.map((p) => (
+            <p key={p.slice(0, 24)} data-reveal="" className="max-w-2xl">
+              {p}
+            </p>
           ))}
         </div>
       </div>
@@ -119,52 +128,62 @@ function About({ lang }: { lang: Lang }) {
 function Experience({ lang }: { lang: Lang }) {
   const t = dict[lang]
   return (
-    <section id="experience" aria-labelledby="experience-title" className="border-t border-border py-20 sm:py-24">
+    <section id="experience" tabIndex={-1} aria-labelledby="experience-title" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading id="experience-title" index="03" title={t.experienceTitle} />
-        <ol className="mt-10 space-y-6">
-          {experience.map((job) => (
-            <li key={job.role.en} className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                <h3 className="text-lg font-semibold tracking-tight">
-                  {job.role[lang]}
-                </h3>
-                <p className="shrink-0 font-mono text-sm text-muted-fg">{job.dates[lang]}</p>
-              </div>
-              <p className="mt-1 text-sm font-medium text-accent">{job.place[lang]}</p>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-fg marker:text-border">
-                {job.points[lang].map((pt) => (
-                  <li key={pt.slice(0, 32)}>{pt}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <SectionHeading id="experience-title" title={t.experienceTitle} />
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-2">
+        <div className="timeline relative mt-12">
+          <span aria-hidden="true" className="absolute inset-y-2 left-[5px] w-0.5 bg-border lg:left-[15rem]" />
+          <span aria-hidden="true" className="timeline-fill absolute inset-y-2 left-[5px] w-0.5 bg-ember lg:left-[15rem]" />
+          <ol role="list" className="space-y-14">
+            {experience.map((job) => (
+              <li key={job.role.en} data-reveal="" className="relative pl-9 lg:grid lg:grid-cols-[15rem_1fr] lg:pl-0">
+                <span
+                  aria-hidden="true"
+                  className="absolute top-2 left-0 size-3 rounded-full border-2 border-accent bg-bg lg:left-[calc(15rem-5px)]"
+                />
+                <p className="label text-base text-muted-fg lg:pt-0.5">{job.dates[lang]}</p>
+                <div className="lg:pl-12">
+                  <h3 className="title text-2xl">{job.role[lang]}</h3>
+                  <p className="mt-1.5 font-semibold text-accent">{job.place[lang]}</p>
+                  <ul className="mt-4 max-w-2xl list-disc space-y-2.5 pl-5 text-pretty text-muted-fg marker:text-accent">
+                    {job.points[lang].map((pt) => (
+                      <li key={pt.slice(0, 32)}>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="mt-24 grid gap-14 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h3 className="text-2xl font-semibold tracking-tight">{t.educationTitle}</h3>
-            <ol className="mt-6 space-y-6 border-l border-border pl-6">
+            <h3 data-reveal="" className="title text-2xl sm:text-3xl">
+              {t.educationTitle}
+            </h3>
+            <ol role="list" className="mt-4">
               {education.map((s) => (
-                <li key={s.school.en + s.dates.en} className="relative">
-                  <span aria-hidden="true" className="absolute -left-[1.85rem] top-2 size-2.5 rounded-full border-2 border-bg bg-accent" />
-                  <p className="font-mono text-sm text-muted-fg">{s.dates[lang]}</p>
-                  <h4 className="mt-1 font-semibold">{s.school[lang]}</h4>
-                  <p className="mt-1 text-muted-fg">{s.detail[lang]}</p>
+                <li key={s.school.en + s.dates.en} data-reveal="" data-kind="row" className="rule relative py-5">
+                  <p className="label text-muted-fg">{s.dates[lang]}</p>
+                  <h4 className="mt-0.5 text-lg font-semibold">{s.school[lang]}</h4>
+                  <p className="mt-1 text-pretty text-muted-fg">{s.detail[lang]}</p>
                 </li>
               ))}
             </ol>
           </div>
           <div>
-            <h3 className="text-2xl font-semibold tracking-tight">{t.certificationsTitle}</h3>
-            <ul className="mt-6 divide-y divide-border rounded-2xl border border-border bg-card">
+            <h3 data-reveal="" className="title text-2xl sm:text-3xl">
+              {t.certificationsTitle}
+            </h3>
+            <ul role="list" className="mt-4">
               {certifications.map((c) => (
-                <li key={c.name.en} className="flex items-baseline justify-between gap-4 px-5 py-4">
+                <li key={c.name.en} data-reveal="" data-kind="row" className="rule relative flex items-baseline justify-between gap-4 py-5">
                   <span>
-                    <span className="font-medium">{c.name[lang]}</span>
+                    <span className="text-lg font-semibold">{c.name[lang]}</span>
                     <span className="text-muted-fg">, {c.issuer}</span>
                   </span>
-                  <span className="font-mono text-sm text-muted-fg">{c.year}</span>
+                  <span className="label text-muted-fg">{c.year}</span>
                 </li>
               ))}
             </ul>
@@ -177,33 +196,31 @@ function Experience({ lang }: { lang: Lang }) {
 
 function Skills({ lang }: { lang: Lang }) {
   const t = dict[lang]
+  const rows = skills.map((g) => ({ name: g.group[lang], items: Array.isArray(g.items) ? g.items : g.items[lang] }))
+  const row = 'rule relative grid gap-x-8 gap-y-2 py-5 sm:grid-cols-[15rem_1fr] sm:items-baseline'
+  const itemList = 'flex flex-wrap gap-x-7 gap-y-1.5 text-xl font-medium sm:text-2xl sm:leading-snug'
   return (
-    <section id="skills" aria-labelledby="skills-title" className="border-t border-border bg-card py-20 sm:py-24">
+    <section id="skills" tabIndex={-1} aria-labelledby="skills-title" className="bg-card py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading id="skills-title" index="04" title={t.skillsTitle} />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((g) => {
-            const items = Array.isArray(g.items) ? g.items : g.items[lang]
-            return (
-              <div key={g.group.en} className="rounded-2xl border border-border bg-bg p-5">
-                <h3 className="font-mono text-sm font-medium text-accent">{g.group[lang]}</h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {items.map((s) => (
-                    <li key={s} className="rounded-md bg-muted px-2.5 py-1 text-sm">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
-          <div className="rounded-2xl border border-border bg-bg p-5">
-            <h3 className="font-mono text-sm font-medium text-accent">{t.languagesTitle}</h3>
-            <ul className="mt-3 space-y-2">
+        <SectionHeading id="skills-title" title={t.skillsTitle} />
+        <div className="mt-10">
+          {rows.map((g) => (
+            <div key={g.name} data-reveal="" data-kind="row" className={row}>
+              <h3 className="font-semibold text-accent">{g.name}</h3>
+              <ul role="list" className={itemList}>
+                {g.items.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div data-reveal="" data-kind="row" className={row}>
+            <h3 className="font-semibold text-accent">{t.languagesTitle}</h3>
+            <ul role="list" className={itemList}>
               {spokenLanguages.map((l) => (
                 <li key={l.name.en}>
-                  <span className="font-medium">{l.name[lang]}</span>
-                  <span className="text-muted-fg">, {l.level[lang]}</span>
+                  {l.name[lang]}
+                  <span className="text-lg font-normal text-muted-fg">, {l.level[lang]}</span>
                 </li>
               ))}
             </ul>
@@ -217,38 +234,46 @@ function Skills({ lang }: { lang: Lang }) {
 function Contact({ lang }: { lang: Lang }) {
   const t = dict[lang]
   return (
-    <section id="contact" aria-labelledby="contact-title" className="border-t border-border py-20 sm:py-24">
+    <section
+      id="contact"
+      tabIndex={-1}
+      aria-labelledby="contact-title"
+      data-reveal=""
+      data-kind="map"
+      className="panel relative isolate overflow-hidden py-24 sm:py-32"
+    >
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[100rem] -translate-x-1/3 -translate-y-1/2 lg:left-[78%] lg:-translate-x-1/2">
+        <ContourMap className="w-full" />
+      </div>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="rounded-3xl border border-border bg-card p-8 sm:p-12">
-          <SectionHeading id="contact-title" index="05" title={t.contactTitle} />
-          <p className="mt-4 max-w-2xl text-lg text-muted-fg">{t.contactIntro}</p>
-          <ul className="mt-8 flex flex-wrap gap-3">
-            <li>
-              <a href={SITE.linkedin} rel="me" className={btnPrimary}>
-                <LinkedInIcon className="size-4" />
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href={SITE.github} rel="me" className={btnSecondary}>
-                <GitHubIcon className="size-4" />
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href={SITE.cv.en} download className={btnSecondary}>
-                <Download className="size-4" aria-hidden="true" />
-                {t.cvEn}
-              </a>
-            </li>
-            <li>
-              <a href={SITE.cv.es} download className={btnSecondary}>
-                <Download className="size-4" aria-hidden="true" />
-                {t.cvEs}
-              </a>
-            </li>
-          </ul>
-        </div>
+        <SectionHeading id="contact-title" title={t.contactTitle} />
+        <p className="mt-6 max-w-xl text-xl leading-relaxed text-pretty">{t.contactIntro}</p>
+        <ul role="list" className="mt-9 flex max-w-3xl flex-wrap gap-3">
+          <li>
+            <a href={SITE.linkedin} rel="me" className="btn btn-primary">
+              <LinkedInIcon className="size-4" />
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href={SITE.github} rel="me" className="btn btn-secondary">
+              <GitHubIcon className="size-4" />
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a href={SITE.cv.en} download hrefLang="en" className="btn btn-secondary">
+              <Download className="size-4" aria-hidden="true" />
+              {t.cvEn}
+            </a>
+          </li>
+          <li>
+            <a href={SITE.cv.es} download hrefLang="es" className="btn btn-secondary">
+              <Download className="size-4" aria-hidden="true" />
+              {t.cvEs}
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   )

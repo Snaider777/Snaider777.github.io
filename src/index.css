@@ -1,47 +1,83 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter/wght.css';
-@import '@fontsource/jetbrains-mono/latin-400.css';
-@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource-variable/archivo/wdth.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Tokens semánticos. Contraste comprobado para WCAG AA en ambos modos. */
+/* Arial ajustada al ancho de Archivo, para que la página no salte cuando llega la fuente. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  size-adjust: 99%;
+  ascent-override: 89%;
+  descent-override: 21%;
+}
+@font-face {
+  font-family: 'Archivo Wide Fallback';
+  src: local('Arial Bold'), local('Arial');
+  size-adjust: 110%;
+  ascent-override: 80%;
+  descent-override: 19%;
+}
+
+/*
+ * Tokens semánticos. El azul es añil, el tinte que exportaba El Salvador, y la brasa (ember) marca
+ * dónde está el visitante: progreso de lectura, sección activa y línea de tiempo.
+ * Contraste comprobado para WCAG AA en ambos modos.
+ */
 :root {
-  --bg: #fafafa;
-  --fg: #09090b;
+  --bg: #f6f7fb;
+  --fg: #10142e;
   --card: #ffffff;
-  --muted: #f4f4f5;
-  --muted-fg: #52525b;
-  --border: #e4e4e7;
-  --accent: #1d4ed8;
-  --accent-soft: #dbeafe;
-  --accent-btn: #1d4ed8;
+  --muted: #e9ecf6;
+  --muted-fg: #4b5274;
+  --border: #d3d8ea;
+  --accent: #2f3a9e;
+  --accent-soft: #dfe3f8;
+  --accent-btn: #2f3a9e;
   --on-accent: #ffffff;
-  --ring: #1d4ed8;
-  --ok: #047857;
-  --ok-soft: #d1fae5;
-  --warn: #92400e;
-  --warn-soft: #fef3c7;
+  --ring: #2f3a9e;
+  --ember: #c2451a;
+  --panel: #252e85;
+  --ok: #0b6b4f;
+  --warn: #8a3d0b;
+  --warn-soft: #fdeed2;
+  --contour: rgb(47 58 158 / 0.26);
+  --contour-major: rgb(47 58 158 / 0.5);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #09090b;
-  --fg: #fafafa;
-  --card: #131316;
-  --muted: #1c1c21;
-  --muted-fg: #a1a1aa;
-  --border: #2a2a30;
-  --accent: #93c5fd;
-  --accent-soft: #172554;
-  --accent-btn: #93c5fd;
-  --on-accent: #09090b;
-  --ring: #93c5fd;
-  --ok: #6ee7b7;
-  --ok-soft: #022c22;
-  --warn: #fcd34d;
-  --warn-soft: #3b2304;
+  --bg: #0b0f22;
+  --fg: #f1f3fc;
+  --card: #121832;
+  --muted: #1a2142;
+  --muted-fg: #a9b1d0;
+  --border: #2a3259;
+  --accent: #aab6ff;
+  --accent-soft: #1f2862;
+  --accent-btn: #aab6ff;
+  --on-accent: #0b0f22;
+  --ring: #aab6ff;
+  --ember: #ff8f5e;
+  --panel: #1a2158;
+  --ok: #6fe3b8;
+  --warn: #fcd08a;
+  --warn-soft: #3a2408;
+  --contour: rgb(170 182 255 / 0.2);
+  --contour-major: rgb(170 182 255 / 0.42);
   color-scheme: dark;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --muted-fg: #2c3252;
+    --border: #6b7396;
+  }
+  .dark {
+    --muted-fg: #d5daf0;
+    --border: #7f89b8;
+  }
 }
 
 @theme inline {
@@ -56,18 +92,20 @@
   --color-accent-btn: var(--accent-btn);
   --color-on-accent: var(--on-accent);
   --color-ring: var(--ring);
+  --color-ember: var(--ember);
+  --color-panel: var(--panel);
   --color-ok: var(--ok);
-  --color-ok-soft: var(--ok-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-sans: 'Archivo Variable', 'Archivo Fallback', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --ease-out: var(--ease);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -80,27 +118,531 @@
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
-    border-radius: 6px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
+  /* Las secciones reciben el foco al navegar, pero no son controles. */
+  main:focus,
+  section:focus {
+    outline: none;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+}
+
+@layer components {
+  /* Una sola familia. El eje de ancho separa los títulos (ancha) de los datos (angosta). */
+  .display {
+    font-family: 'Archivo Variable', 'Archivo Wide Fallback', ui-sans-serif, system-ui, sans-serif;
+    font-stretch: 118%;
+    font-weight: 660;
+    letter-spacing: -0.022em;
+    line-height: 1.04;
+  }
+  .title {
+    font-stretch: 108%;
+    font-weight: 640;
+    letter-spacing: -0.012em;
+    line-height: 1.2;
+  }
+  .label {
+    font-stretch: 88%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.375rem;
+    border: 1px solid transparent;
+    padding: 0 1.125rem;
+    font-size: 0.9375rem;
+    font-weight: 560;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s,
+      translate 0.2s var(--ease);
+  }
+  .btn:hover {
+    translate: 0 -2px;
+  }
+  .btn:active {
+    translate: 0 0;
+  }
+  .btn-primary {
+    background: var(--accent-btn);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover {
+    background: color-mix(in oklab, var(--accent-btn), var(--fg) 22%);
+  }
+  .btn-secondary {
+    border-color: color-mix(in oklab, var(--border), var(--fg) 18%);
+    background: var(--card);
+    color: var(--fg);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Subrayado que se dibuja al pasar el cursor o al llegar con el teclado. */
+  .draw-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.4s var(--ease);
+  }
+  .group:hover .draw-underline,
+  .group:focus-within .draw-underline {
+    background-size: 100% 2px;
+  }
+
+  /* Enlace de la navegación. La marca de brasa señala la sección que se está leyendo. */
+  .nav-link {
+    position: relative;
+    display: block;
+    border-radius: 0.375rem;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 520;
+    color: var(--muted-fg);
+    transition: color 0.2s;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.75rem 0.375rem;
+    height: 2px;
+    background: var(--ember);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+  .nav-link:hover,
+  .nav-link[aria-current] {
+    color: var(--fg);
+  }
+  .nav-link[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  /* Contacto. Superficie de añil pleno con sus propios colores de foco y botones. */
+  .panel {
+    --ring: #ffffff;
+    --contour: rgb(255 255 255 / 0.16);
+    --contour-major: rgb(255 255 255 / 0.34);
+    background: var(--panel);
+    color: #ffffff;
+  }
+  .panel .btn-primary {
+    background: #ffffff;
+    color: #1b2269;
+  }
+  .panel .btn-primary:hover {
+    background: #dfe3f8;
+  }
+  .panel .btn-secondary {
+    border-color: rgb(255 255 255 / 0.55);
+    background: transparent;
+    color: #ffffff;
+  }
+  .panel .btn-secondary:hover {
+    border-color: #ffffff;
+    background: rgb(255 255 255 / 0.12);
+    color: #ffffff;
+  }
+
+  .contour path {
+    fill: none;
+    stroke: var(--contour);
+    stroke-width: 2.6;
+  }
+  .contour .major path {
+    stroke: var(--contour-major);
+  }
+  /* En móvil el mapa se dibuja a la mitad de su tamaño, por eso el trazo base es más grueso. */
+  @media (min-width: 64rem) {
+    .contour path {
+      stroke-width: 1.4;
     }
-    *,
-    *::before,
-    *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
+  }
+
+  /* Línea superior de cada fila, como pseudoelemento para poder trazarla. */
+  .rule::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--border);
+    transform-origin: left;
+  }
+
+  .progress,
+  .timeline-fill {
+    display: none;
+  }
+}
+
+/*
+ * Movimiento. Todo vive dentro de no-preference, así que con "reducir movimiento" la página se muestra
+ * completa y quieta. El HTML llega visible y solo se ocultan (pending) los bloques que están debajo de
+ * la primera pantalla, desde src/motion.ts. Sin JavaScript no se esconde nada.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes line-up {
+    from {
+      transform: translateY(105%);
     }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes settle {
+    from {
+      transform: translateY(18px);
+    }
+  }
+  @keyframes iris {
+    from {
+      clip-path: circle(0% at 50% 50%);
+    }
+    to {
+      clip-path: circle(50.5% at 50% 50%);
+    }
+  }
+  /* Cada curva sale de la cima como lava y se enfría hasta su color. */
+  @keyframes contour-draw {
+    from {
+      stroke: var(--ember);
+      stroke-dashoffset: 1;
+    }
+    55% {
+      stroke: var(--ember);
+    }
+    85% {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes beacon {
+    to {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  /* Entrada de la primera pantalla. */
+  .enter-line {
+    animation: line-up 0.9s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  .enter {
+    animation: rise 0.8s var(--ease) both;
+    animation-delay: calc(180ms + var(--i, 0) * 70ms);
+  }
+  .enter-text {
+    animation: settle 0.8s var(--ease) both;
+  }
+  .enter-photo {
+    animation: iris 0.9s var(--ease) both;
+  }
+  .contour-load path {
+    stroke-dasharray: 1;
+    animation: contour-draw 1.7s ease-out both;
+    animation-delay: calc(250ms + var(--i) * 65ms);
+  }
+  /* Tres destellos y se detiene, antes del límite de cinco segundos de WCAG 2.2.2. */
+  .beacon {
+    animation: beacon 1.4s ease-out 3 both;
+  }
+  .menu-in {
+    animation: menu-in 0.25s var(--ease) both;
+  }
+
+  /* Aparición al desplazarse. */
+  [data-reveal='pending']:not([data-kind], :focus-within) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  [data-reveal='in']:not([data-kind]) {
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.7s var(--ease);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  /* Títulos de sección. Suben desde detrás de una línea. */
+  [data-kind='heading'][data-reveal='pending'] > span > span {
+    transform: translateY(105%);
+  }
+  [data-kind='heading'][data-reveal='in'] > span > span {
+    transition: transform 0.85s var(--ease);
+  }
+
+  /* Tarjetas. La portada se descubre y el texto llega después. */
+  [data-kind='card'][data-reveal='pending']:not(:focus-within) .card-cover {
+    clip-path: inset(100% 0 0 0 round 0.625rem);
+  }
+  [data-kind='card'][data-reveal='pending']:not(:focus-within) .card-cover > * {
+    scale: 1.15;
+  }
+  [data-kind='card'][data-reveal='pending']:not(:focus-within) .card-body {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  [data-kind='card'][data-reveal='in'] .card-cover {
+    clip-path: inset(0 round 0.625rem);
+    transition: clip-path 0.9s var(--ease) calc(var(--i, 0) * 110ms);
+  }
+  [data-kind='card'][data-reveal='in'] .card-cover > * {
+    transition: scale 1.1s var(--ease) calc(var(--i, 0) * 110ms);
+  }
+  [data-kind='card'][data-reveal='in'] .card-body {
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.6s var(--ease);
+    transition-delay: calc(220ms + var(--i, 0) * 110ms);
+  }
+
+  /* Filas de habilidades. Se traza la línea y después entra el contenido. */
+  [data-kind='row'][data-reveal='pending']::before {
+    transform: scaleX(0);
+  }
+  [data-kind='row'][data-reveal='pending'] > * {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  [data-kind='row'][data-reveal='in']::before {
+    transition: transform 0.8s var(--ease);
+  }
+  [data-kind='row'][data-reveal='in'] > * {
+    transition:
+      opacity 0.5s var(--ease) 0.2s,
+      transform 0.5s var(--ease) 0.2s;
+  }
+
+  /* Diagrama de arquitectura. Las capas aparecen en el orden en que viajan los datos. */
+  [data-kind='flow'][data-reveal='pending'] .flow-node {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  [data-kind='flow'][data-reveal='pending'] .flow-arrow path {
+    stroke-dashoffset: 1;
+  }
+  [data-kind='flow'] .flow-arrow path {
+    stroke-dasharray: 1;
+  }
+  [data-kind='flow'][data-reveal='in'] .flow-node {
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+    transition-delay: calc(var(--i, 0) * 260ms);
+  }
+  [data-kind='flow'][data-reveal='in'] .flow-arrow path {
+    transition: stroke-dashoffset 0.35s ease-out calc(180ms + var(--i, 0) * 260ms);
+  }
+
+  /* Contacto. El relieve se dibuja al llegar. */
+  [data-kind='map'] .contour path {
+    stroke-dasharray: 1;
+  }
+  /* Comparador: la línea entra desde la derecha y se detiene en el centro. */
+  .compare[data-reveal='pending'] {
+    --split: 100%;
+  }
+  .compare[data-reveal='in'] {
+    transition: --split 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0.35s;
+  }
+
+  [data-kind='map'][data-reveal='pending'] .contour path {
+    stroke-dashoffset: 1;
+  }
+  [data-kind='map'][data-reveal='in'] .contour path {
+    transition: stroke-dashoffset 1.6s ease-out calc(var(--i) * 60ms);
+  }
+
+  /* Movimiento ligado al scroll. Donde el navegador no lo soporta, simplemente no está. */
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-x {
+      from {
+        transform: scaleX(0);
+      }
+    }
+    @keyframes grow-y {
+      from {
+        transform: scaleY(0);
+      }
+    }
+    @keyframes drift {
+      to {
+        transform: translateY(70px) scale(1.14);
+        opacity: 0.35;
+      }
+    }
+    .progress {
+      display: block;
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+    .hero-drift {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+    .timeline {
+      view-timeline: --experience block;
+    }
+    .timeline-fill {
+      display: block;
+      transform-origin: top;
+      animation: grow-y linear both;
+      animation-timeline: --experience;
+      animation-range: cover 28% cover 78%;
+    }
+  }
+
+  /* Cambio de página y de filtro. Los nombres solo existen mientras dura la transición. */
+  [data-vt='page'] [data-cover] {
+    view-transition-name: var(--vt-cover);
+  }
+  [data-vt='page'] .site-header {
+    view-transition-name: site-header;
+  }
+  [data-vt='filter'] [data-card] {
+    view-transition-name: var(--vt-card);
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.3s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .btn:hover {
+    translate: none;
+  }
+}
+
+/* En alto contraste de Windows los fondos desaparecen, así que el estado se marca con el borde. */
+@media (forced-colors: active) {
+  .btn {
+    border-color: ButtonBorder;
+  }
+  [aria-pressed='true'] {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+  }
+  .nav-link[aria-current] {
+    text-decoration: underline;
+  }
+}
+
+@media print {
+  [data-reveal],
+  [data-reveal] * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 }
 
 /* Contenido del caso de estudio que llega en markdown. */
-.prose-case h2 {
-  font-size: 1.5rem;
+@property --split {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+.compare {
+  --split: var(--pos);
+}
+.compare-before {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.compare-tag {
+  position: absolute;
+  bottom: 0.75rem;
+  border-radius: 0.375rem;
+  background: rgb(11 15 34 / 0.88);
+  padding: 0.25rem 0.625rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
-  margin: 3rem 0 1rem;
+  color: #fff;
+}
+.compare-line {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--ember);
+  pointer-events: none;
+}
+.compare-line > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  translate: -50% -50%;
+  border-radius: 999px;
+  background: var(--ember);
+  color: #fff;
+}
+.dark .compare-line > span {
+  color: #0b0f22;
+}
+.compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+.compare-range:focus-visible + .compare-line > span {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.prose-case h2 {
+  font-size: 1.625rem;
+  font-stretch: 112%;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin: 3.5rem 0 1rem;
 }
 .prose-case > :first-child {
   margin-top: 0;

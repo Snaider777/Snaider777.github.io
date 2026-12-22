@@ -102,6 +102,16 @@ async function importImages(entry, dir) {
   return media
 }
 
+/** Une las dos imágenes del campo opcional `compare`, por ejemplo { "before": "antes.png", "after": "cover.png" }. */
+function importCompare(entry, media) {
+  if (!entry.compare) return undefined
+  const find = (name) => media.find((m) => basename(m.src, '.webp') === basename(name ?? '', extname(name ?? '')))
+  const pair = { before: find(entry.compare.before), after: find(entry.compare.after) }
+  if (pair.before && pair.after) return pair
+  warn(entry.slug, 'compare necesita dos imágenes que también estén en images')
+  return undefined
+}
+
 /** Agrega ancho, alto y carga diferida a las imágenes del caso para evitar saltos de diseño. */
 function sizeImages(html, entry) {
   const { img: OUT_IMG, url } = target(entry)
@@ -174,12 +184,14 @@ async function main() {
     seen.add(entry.slug)
     const media = await importImages(entry, dir)
     const caseHtml = importCase(entry, dir)
+    const compare = importCompare(entry, media)
     out.push({
       ...entry,
       links: entry.links ?? {},
       images: entry.images ?? [],
-      media,
+      media: compare ? media.filter((m) => m !== compare.before) : media,
       ...(caseHtml ? { caseHtml } : {}),
+      compare,
     })
     console.log(`  ok ${entry.slug} (${entry.status}, ${media.length} imágenes${caseHtml ? ', caso de estudio' : ''})`)
   }

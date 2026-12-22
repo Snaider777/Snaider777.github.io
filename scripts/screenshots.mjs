@@ -24,7 +24,7 @@ const pages = [
 const browser = await launch()
 for (const d of devices) {
   for (const scheme of ['light', 'dark']) {
-    const ctx = await browser.newContext({ ...d, colorScheme: scheme })
+    const ctx = await browser.newContext({ ...d, colorScheme: scheme, reducedMotion: 'reduce' })
     const page = await ctx.newPage()
     for (const p of pages) {
       for (const lang of ['en', 'es']) {

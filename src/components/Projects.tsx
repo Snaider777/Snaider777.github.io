@@ -1,60 +1,93 @@
-import { useMemo, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { useMemo, useState, type CSSProperties } from 'react'
+import { flushSync } from 'react-dom'
+import { ArrowRight } from 'lucide-react'
 import { CATEGORIES, type Category, type Lang, type Project } from '../data/types'
 import { projects } from '../data/projects'
 import { dict } from '../i18n'
+import { withTransition } from '../motion'
 import { Link, projectPath } from '../router'
 import { GitHubIcon } from './BrandIcons'
 import { GeneratedCover } from './GeneratedCover'
 import { ProjectBadges, StackList } from './ProjectVisuals'
+import { SectionHeading } from './SectionHeading'
 
-function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
+type Size = 'full' | 'half' | 'third'
+
+/**
+ * Reparte las tarjetas para que ninguna fila quede coja: la primera ocupa todo el ancho,
+ * luego van filas de dos y las demás en filas de tres.
+ */
+function layout(count: number): Size[] {
+  if (count <= 1) return ['full']
+  if (count === 2) return ['half', 'half']
+  const rest = count - 1
+  const halves = [0, 4, 2][rest % 3]
+  return Array.from({ length: count }, (_, i) => (i === 0 ? 'full' : i <= halves ? 'half' : 'third'))
+}
+
+const span: Record<Size, string> = {
+  full: 'sm:col-span-2 lg:col-span-6',
+  half: 'lg:col-span-3',
+  third: 'lg:col-span-2',
+}
+const sizes: Record<Size, string> = {
+  full: '(min-width: 1024px) 660px, 100vw',
+  half: '(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw',
+  third: '(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw',
+}
+
+function ProjectCard({ project, lang, size }: { project: Project; lang: Lang; size: Size }) {
   const t = dict[lang]
   const cover = project.media[0]
   const href = projectPath(lang, project.slug)
   const headingId = `card-${project.slug}`
+  const full = size === 'full'
   return (
     <article
       aria-labelledby={headingId}
-      className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-black/40"
+      className={`group relative flex w-full flex-col gap-5 ${full ? 'lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-12' : ''}`}
     >
-      <div className="aspect-video overflow-hidden border-b border-border bg-muted">
+      <div
+        data-cover
+        style={{ '--vt-cover': `cover-${project.slug}` } as CSSProperties}
+        className="card-cover aspect-video overflow-hidden rounded-[0.625rem] border border-border bg-muted"
+      >
         {cover ? (
           <img
             src={cover.srcSmall}
             srcSet={`${cover.srcSmall} 800w, ${cover.src} 1600w`}
-            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+            sizes={sizes[size]}
             width={cover.width}
             height={cover.height}
             alt=""
             loading="lazy"
             decoding="async"
-            className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            className="size-full object-cover transition-transform duration-500 ease-out group-focus-within:scale-[1.035] group-hover:scale-[1.035]"
           />
         ) : (
           <GeneratedCover project={project} lang={lang} />
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-4 p-5">
+      <div className="card-body flex flex-1 flex-col gap-3.5">
         <ProjectBadges project={project} lang={lang} />
         <div>
-          <h3 id={headingId} className="text-lg font-semibold leading-snug tracking-tight">
+          <h3 id={headingId} className={`title ${full ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>
             <Link href={href} className="rounded-sm after:absolute after:inset-0 after:content-['']">
-              {project.title[lang]}
+              <span className="draw-underline pb-0.5">{project.title[lang]}</span>
             </Link>
           </h3>
-          <p className="mt-2 text-sm text-muted-fg">{project.summary[lang]}</p>
+          <p className={`mt-2.5 text-pretty text-muted-fg ${full ? 'text-lg' : ''}`}>{project.summary[lang]}</p>
         </div>
-        <StackList stack={project.stack} label={t.case.stack} />
-        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-sm font-medium">
-          <span className="inline-flex items-center gap-1 text-accent" aria-hidden="true">
+        <StackList stack={project.stack} label={t.case.stack} lang={lang} max={full ? 8 : 4} />
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 text-[0.9375rem] font-semibold">
+          <span className="inline-flex min-h-11 items-center gap-1.5 text-accent" aria-hidden="true">
             {t.viewCase}
-            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowRight className="size-4 transition-transform duration-300 ease-out group-focus-within:translate-x-1 group-hover:translate-x-1" />
           </span>
           {project.code === 'public' && project.links.repo && (
             <a
               href={project.links.repo}
-              className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-md text-muted-fg hover:text-fg"
+              className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-md text-muted-fg transition-colors hover:text-fg"
             >
               <GitHubIcon className="size-4" />
               {t.viewCode}
@@ -72,24 +105,27 @@ export function ProjectsSection({ lang }: { lang: Lang }) {
   const [filter, setFilter] = useState<Category | 'all'>('all')
   const present = useMemo(() => CATEGORIES.filter((c) => projects.some((p) => p.category === c)), [])
   const shown = filter === 'all' ? projects : projects.filter((p) => p.category === filter)
+  const plan = layout(shown.length)
 
   const options: { id: Category | 'all'; label: string; count: number }[] = [
     { id: 'all', label: t.all, count: projects.length },
     ...present.map((c) => ({ id: c, label: t.categories[c], count: projects.filter((p) => p.category === c).length })),
   ]
 
-  return (
-    <section id="projects" aria-labelledby="projects-title" className="py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
-          <p className="font-mono text-sm text-accent">01</p>
-          <h2 id="projects-title" className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-            {t.projectsTitle}
-          </h2>
-          <p className="mt-4 text-muted-fg">{t.projectsIntro}</p>
-        </div>
+  function choose(id: Category | 'all') {
+    if (id === filter) return
+    withTransition('filter', () => flushSync(() => setFilter(id)))
+  }
 
-        <div role="group" aria-label={t.filterLabel} className="mt-8 flex flex-wrap gap-2">
+  return (
+    <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className="py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeading id="projects-title" title={t.projectsTitle} />
+        <p data-reveal="" className="mt-5 max-w-2xl text-lg text-pretty text-muted-fg">
+          {t.projectsIntro}
+        </p>
+
+        <div role="group" aria-label={t.filterLabel} data-reveal="" className="mt-8 flex flex-wrap gap-2">
           {options.map((o) => {
             const active = filter === o.id
             return (
@@ -97,33 +133,46 @@ export function ProjectsSection({ lang }: { lang: Lang }) {
                 key={o.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setFilter(o.id)}
-                className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors ${
+                onClick={() => choose(o.id)}
+                className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-4 text-[0.9375rem] font-medium transition-colors ${
                   active
-                    ? 'border-fg bg-fg text-bg'
-                    : 'border-border bg-card text-muted-fg hover:border-fg/40 hover:text-fg'
+                    ? 'border-accent-btn bg-accent-btn text-on-accent'
+                    : 'border-border bg-card text-muted-fg hover:border-accent hover:text-accent'
                 }`}
               >
-                {o.label}{' '}
-                <span className={`font-mono text-xs ${active ? 'text-bg/80' : 'text-muted-fg'}`}>{o.count}</span>
+                {o.label} <span className="label text-sm">{o.count}</span>
               </button>
             )
           })}
         </div>
 
         <p className="sr-only" aria-live="polite">
-          {shown.length} / {projects.length}
+          {t.projectsShown(shown.length, projects.length)}
         </p>
 
         {shown.length === 0 ? (
           <p className="mt-10 text-muted-fg">{t.noProjects}</p>
         ) : (
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {shown.map((p) => (
-              <li key={p.slug} className="flex">
-                <ProjectCard project={p} lang={lang} />
-              </li>
-            ))}
+          <ul role="list" className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-6">
+            {shown.map((p, i) => {
+              const size = plan[i]
+              const rowStart = plan.indexOf(size)
+              const perRow = size === 'third' ? 3 : size === 'half' ? 2 : 1
+              // En dos columnas la última tarjeta ocupa la fila si queda sola.
+              const alone = i > 0 && i === shown.length - 1 && plan[0] === 'full' && i % 2 === 1
+              return (
+                <li
+                  key={p.slug}
+                  data-card
+                  data-reveal=""
+                  data-kind="card"
+                  style={{ '--vt-card': `card-${p.slug}`, '--i': (i - rowStart) % perRow } as CSSProperties}
+                  className={`flex ${span[size]} ${alone ? 'sm:max-lg:col-span-2' : ''}`}
+                >
+                  <ProjectCard project={p} lang={lang} size={size} />
+                </li>
+              )
+            })}
           </ul>
         )}
       </div>

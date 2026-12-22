@@ -18,6 +18,7 @@ npm run preview          # sirve dist en http://localhost:4173
 npm run import-entries   # importa ../portafolio-entradas
 npm run cv               # genera los PDF del CV para web en public/cv
 npm run assets           # foto, íconos e imagen Open Graph
+npm run contours         # curvas de nivel de la portada en src/data/contours.json
 npm run screenshots      # capturas en reports/screenshots (con preview corriendo)
 npm run lighthouse       # informes en reports/lighthouse (con preview corriendo)
 ```
@@ -35,6 +36,16 @@ Cada entrada importada vive en `portafolio-entradas/<slug>/portfolio-entry.json`
 La primera imagen es la portada (1600 x 900). Si trae `caseStudy` en markdown, ese texto es el cuerpo
 del caso de estudio. Sin markdown, el campo opcional `case` llena la plantilla con problema, diagrama de
 arquitectura, funciones y resultado.
+
+## Diseño, movimiento y accesibilidad
+
+La portada dibuja las curvas de nivel del volcán de Izalco alrededor de la foto. El azul añil es el color principal
+y el tono brasa solo marca dónde está el visitante. La tipografía es Archivo, con su eje de ancho para los títulos.
+
+- Los colores son tokens en `src/index.css`, con contraste AA comprobado en claro y oscuro.
+- Todas las animaciones están en CSS dentro de `prefers-reduced-motion: no-preference`. Quien pide menos movimiento ve el sitio completo y quieto.
+- `src/motion.ts` marca lo que entra en pantalla, la sección activa y las transiciones entre páginas. Sin JavaScript todo el contenido queda visible.
+- Al cambiar de página el foco pasa al título, y al cerrar el menú vuelve al botón que lo abrió.
 
 ## CV
 

@@ -45,8 +45,8 @@ writeFileSync(
       short_name: 'Snaider',
       start_url: '/',
       display: 'browser',
-      background_color: '#09090b',
-      theme_color: '#09090b',
+      background_color: '#0b0f22',
+      theme_color: '#0b0f22',
       icons: [
         { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
         { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -57,31 +57,33 @@ writeFileSync(
   ) + '\n',
 )
 
-// Imagen Open Graph de 1200 x 630.
+// Imagen Open Graph de 1200 x 630, con la fuente, la paleta y las curvas de nivel del sitio.
 const photo = readFileSync(join(pub, 'img/snaider-400.jpg')).toString('base64')
+const font = readFileSync(join(root, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2')).toString('base64')
+const map = JSON.parse(readFileSync(join(root, 'src/data/contours.json'), 'utf8'))
+const rings = map.rings.map((r) => `<path class="${r.major ? 'major' : ''}" d="${r.d.join('')}"/>`).join('')
 const host = site.siteUrl.replace('https://', '')
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Archivo;src:url(data:font/woff2;base64,${font});font-weight:100 900;font-stretch:62% 125%}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#09090b;color:#fafafa;font-family:'Segoe UI',Inter,Arial,sans-serif;display:flex;align-items:center;padding:0 88px;gap:72px;position:relative;overflow:hidden}
-body:before{content:'';position:absolute;inset:0;background:radial-gradient(700px 420px at 85% 0%,rgba(59,130,246,.35),transparent 70%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px}
-.txt{position:relative;flex:1}
-.tag{display:inline-block;font:500 22px Consolas,monospace;color:#6ee7b7;border:1px solid #2a2a30;border-radius:999px;padding:8px 18px;background:#131316}
-h1{font-size:76px;font-weight:650;letter-spacing:-1.5px;margin-top:28px;line-height:1.05}
-.role{font-size:32px;color:#93c5fd;margin-top:16px;font-weight:550}
-.stack{font:400 20px Consolas,monospace;color:#a1a1aa;margin-top:30px;white-space:nowrap}
-.url{font:500 22px Consolas,monospace;color:#a1a1aa;margin-top:40px}
-img{position:relative;width:340px;height:340px;border-radius:36px;object-fit:cover;border:1px solid #2a2a30;box-shadow:0 30px 60px rgba(0,0,0,.5)}
-</style></head><body><div class="grid"></div><div class="txt">
-<span class="tag">Available for remote work</span>
+body{width:1200px;height:630px;background:#0b0f22;color:#f1f3fc;font-family:Archivo,sans-serif;position:relative;overflow:hidden}
+svg{position:absolute;width:1680px;height:1260px;left:60px;top:-315px;fill:none;stroke:#aab6ff;stroke-width:1.4;opacity:.42;-webkit-mask-image:linear-gradient(90deg,transparent 28%,#000 48%)}
+.major{stroke-width:2.6}
+img{position:absolute;left:749px;top:164px;width:302px;height:302px;border-radius:50%;object-fit:cover}
+.txt{position:absolute;left:76px;top:0;bottom:0;width:660px;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:98px;font-weight:800;font-stretch:112%;letter-spacing:-3px;line-height:.95}
+.role{font-size:35px;font-weight:560;color:#aab6ff;margin-top:30px;line-height:1.2}
+.url{font-size:25px;font-stretch:90%;font-weight:500;color:#a9b1d0;margin-top:46px}
+</style></head><body><svg viewBox="0 0 ${map.width} ${map.height}">${rings}</svg>
+<img src="data:image/jpeg;base64,${photo}"><div class="txt">
 <h1>Snaider Granadino</h1>
-<div class="role">Forward Deployed AI Engineer<br>and Full Stack Developer</div>
-<div class="stack">TypeScript, React, Node.js, PostgreSQL, CI/CD</div>
-<div class="url">${host}</div>
-</div><img src="data:image/jpeg;base64,${photo}"></body></html>`
+<p class="role">Forward Deployed AI Engineer<br>and Full Stack Developer</p>
+<p class="url">${host}</p>
+</div></body></html>`
 const browser = await launch()
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
 await page.setContent(html)
+await page.evaluate(() => document.fonts.ready)
 await page.screenshot({ path: join(pub, 'og-image.png') })
 await browser.close()
 console.log('assets listos')

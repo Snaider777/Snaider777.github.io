@@ -82,39 +82,45 @@
       "es": "Panel de objetivos CMI"
     },
     "summary": {
-      "en": "React dashboard that tracks institutional objectives in an expandable tree grid with editable percentages, a detail view and a login flow.",
-      "es": "Panel en React que da seguimiento a objetivos institucionales en un árbol expandible con porcentajes editables, vista de detalle y flujo de inicio de sesión."
+      "en": "React dashboard that follows institutional objectives with weighted progress, a strategy map that lights up causes and effects, tasks and roles. It began as a team project, and I later finished and redesigned it.",
+      "es": "Panel en React que da seguimiento a objetivos institucionales con avance por peso, un mapa estratégico que ilumina causas y efectos, tareas y roles. Empezó como proyecto en equipo y después lo terminé y lo rediseñé."
     },
     "category": "academic",
     "code": "public",
     "role": {
-      "en": "Frontend developer in a student team",
-      "es": "Desarrollador frontend en un equipo de estudiantes"
+      "en": "Front end developer in the original student team, and sole developer of the finished version, built with AI assisted development.",
+      "es": "Desarrollador front end en el equipo original de estudiantes, y único desarrollador de la versión terminada, hecha con desarrollo asistido por IA."
     },
     "team": {
-      "en": "Team project with classmates",
-      "es": "Proyecto en equipo con compañeros de clase"
+      "en": "Student team, then finished on my own",
+      "es": "Equipo de estudiantes, después terminado por mi cuenta"
     },
     "stack": [
       "React",
       "Vite",
       "React Router",
       "TanStack Table",
+      "SVG",
+      "Vitest",
       "JavaScript",
       "CSS"
     ],
     "highlights": {
       "en": [
-        "Set up the project, the first sidebar and the routing structure",
-        "Built the login page, the private route guard, the loading screen and the error handling",
-        "Added the editing behavior and the percentage calculation of the objectives tree grid",
-        "Created the objective detail view with nested routes"
+        "Designed a strategy map in SVG where focusing one objective lights up the chain of causes and effects, with the same relations as a list",
+        "Defined a weighted progress rule for the objective tree and compared it with the plan to flag what is at risk or late",
+        "Finished every section of the menu, with tasks, users, roles, notifications, settings and a history that writes itself",
+        "Built the objectives table with sorting, search, filters, editing inside the cell and undo, and turned each row into a card on phones",
+        "Covered the calculation and the saved data with 25 tests, and checked the main flows with the keyboard",
+        "In the original team version, built the login page, the private routes, the percentage calculation and the objective detail view"
       ],
       "es": [
-        "Configuré el proyecto, el primer menú lateral y la estructura de rutas",
-        "Construí la página de inicio de sesión, la protección de rutas privadas, la pantalla de carga y el manejo de errores",
-        "Agregué la edición y el cálculo de porcentajes del árbol de objetivos",
-        "Creé la vista de detalle de cada objetivo con rutas anidadas"
+        "Diseñé un mapa estratégico en SVG donde al enfocar un objetivo se ilumina su cadena de causas y efectos, con las mismas relaciones en lista",
+        "Definí una regla de avance por peso para el árbol de objetivos y la comparé con el plan para marcar lo que está en riesgo o atrasado",
+        "Terminé todas las secciones del menú, con tareas, usuarios, roles, notificaciones, ajustes y un historial que se escribe solo",
+        "Construí la tabla de objetivos con orden, búsqueda, filtros, edición en la celda y deshacer, y en el teléfono cada fila es una ficha",
+        "Cubrí el cálculo y los datos guardados con 25 pruebas, y revisé los flujos principales con el teclado",
+        "En la versión original del equipo, construí la página de inicio de sesión, las rutas privadas, el cálculo de porcentajes y la vista de detalle"
       ]
     },
     "links": {
@@ -123,18 +129,58 @@
       "video": null
     },
     "images": [
-      "cover.png"
+      "cover.png",
+      "panel.png",
+      "detalle.png",
+      "tareas.png",
+      "movil.png",
+      "oscuro.png",
+      "antes.png"
     ],
     "imageAlt": {
       "en": [
-        "Dashboard with the sidebar and the objectives tree grid"
+        "Objectives table with the 68% total, a strip with the weight and progress of each objective, and rows with owner, progress and status",
+        "Strategy map with ten objectives in four perspectives and the chain of the laboratories objective highlighted",
+        "Detail of the first year dropout objective, at 64%, with its yearly progress against the plan, tasks and related objectives",
+        "Tasks in progress grouped into overdue, next 14 days and later, each linked to its objective",
+        "Three phone screens with the total, the objectives as cards and the detail of one objective",
+        "Strategy map in dark mode with the chain of the online paperwork objective highlighted",
+        "Original version, with the first sidebar and the objectives tree grid"
       ],
       "es": [
-        "Panel con el menú lateral y el árbol de objetivos"
+        "Tabla de objetivos con el total de 68%, una franja con el peso y avance de cada objetivo, y filas con responsable, avance y estado",
+        "Mapa estratégico con diez objetivos en cuatro perspectivas y la cadena del objetivo de laboratorios resaltada",
+        "Detalle del objetivo de deserción del primer año, en 64%, con su avance anual contra el plan, tareas y objetivos relacionados",
+        "Tareas en progreso agrupadas en vencidas, próximos 14 días y más adelante, cada una ligada a su objetivo",
+        "Tres pantallas de teléfono con el total, los objetivos como fichas y el detalle de uno",
+        "Mapa estratégico en modo oscuro con la cadena del objetivo de trámites en línea resaltada",
+        "Versión original, con el primer menú lateral y el árbol de objetivos"
       ]
     },
     "status": "ready",
-    "year": 2025,
+    "year": 2026,
+    "compare": {
+      "before": {
+        "src": "/projects/cmi-dashboard/antes.webp",
+        "srcSmall": "/projects/cmi-dashboard/antes-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Original version, with the first sidebar and the objectives tree grid",
+          "es": "Versión original, con el primer menú lateral y el árbol de objetivos"
+        }
+      },
+      "after": {
+        "src": "/projects/cmi-dashboard/cover.webp",
+        "srcSmall": "/projects/cmi-dashboard/cover-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Objectives table with the 68% total, a strip with the weight and progress of each objective, and rows with owner, progress and status",
+          "es": "Tabla de objetivos con el total de 68%, una franja con el peso y avance de cada objetivo, y filas con responsable, avance y estado"
+        }
+      }
+    },
     "media": [
       {
         "src": "/projects/cmi-dashboard/cover.webp",
@@ -142,8 +188,58 @@
         "width": 1600,
         "height": 900,
         "alt": {
-          "en": "Dashboard with the sidebar and the objectives tree grid",
-          "es": "Panel con el menú lateral y el árbol de objetivos"
+          "en": "Objectives table with the 68% total, a strip with the weight and progress of each objective, and rows with owner, progress and status",
+          "es": "Tabla de objetivos con el total de 68%, una franja con el peso y avance de cada objetivo, y filas con responsable, avance y estado"
+        }
+      },
+      {
+        "src": "/projects/cmi-dashboard/panel.webp",
+        "srcSmall": "/projects/cmi-dashboard/panel-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Strategy map with ten objectives in four perspectives and the chain of the laboratories objective highlighted",
+          "es": "Mapa estratégico con diez objetivos en cuatro perspectivas y la cadena del objetivo de laboratorios resaltada"
+        }
+      },
+      {
+        "src": "/projects/cmi-dashboard/detalle.webp",
+        "srcSmall": "/projects/cmi-dashboard/detalle-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Detail of the first year dropout objective, at 64%, with its yearly progress against the plan, tasks and related objectives",
+          "es": "Detalle del objetivo de deserción del primer año, en 64%, con su avance anual contra el plan, tareas y objetivos relacionados"
+        }
+      },
+      {
+        "src": "/projects/cmi-dashboard/tareas.webp",
+        "srcSmall": "/projects/cmi-dashboard/tareas-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Tasks in progress grouped into overdue, next 14 days and later, each linked to its objective",
+          "es": "Tareas en progreso agrupadas en vencidas, próximos 14 días y más adelante, cada una ligada a su objetivo"
+        }
+      },
+      {
+        "src": "/projects/cmi-dashboard/movil.webp",
+        "srcSmall": "/projects/cmi-dashboard/movil-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Three phone screens with the total, the objectives as cards and the detail of one objective",
+          "es": "Tres pantallas de teléfono con el total, los objetivos como fichas y el detalle de uno"
+        }
+      },
+      {
+        "src": "/projects/cmi-dashboard/oscuro.webp",
+        "srcSmall": "/projects/cmi-dashboard/oscuro-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Strategy map in dark mode with the chain of the online paperwork objective highlighted",
+          "es": "Mapa estratégico en modo oscuro con la cadena del objetivo de trámites en línea resaltada"
         }
       }
     ]
@@ -493,39 +589,44 @@
       "es": "Sitio web de la Universidad de Sonsonate"
     },
     "summary": {
-      "en": "Responsive institutional site with an academic offer filter, a partner agreements carousel and a virtual campus tour, built by a student team.",
-      "es": "Sitio institucional responsivo con filtro de oferta académica, carrusel de convenios y recorrido virtual por el campus, hecho por un equipo de estudiantes."
+      "en": "A complete university site where future students compare 17 degrees, calculate the cost of a term, check the calendar and explore an interactive campus map. It began as a team project, and I later finished and redesigned it.",
+      "es": "Un sitio universitario completo para comparar 17 carreras, calcular el costo de un ciclo, revisar el calendario y explorar un plano interactivo del campus. Empezó como proyecto en equipo y después lo terminé y lo rediseñé."
     },
     "category": "academic",
     "code": "public",
     "role": {
-      "en": "Frontend developer in a student team",
-      "es": "Desarrollador frontend en un equipo de estudiantes"
+      "en": "Front end developer in the original student team, and sole developer of the finished version, built with AI assisted development.",
+      "es": "Desarrollador front end en el equipo original de estudiantes, y único desarrollador de la versión terminada, hecha con desarrollo asistido por IA."
     },
     "team": {
-      "en": "Team project with classmates",
-      "es": "Proyecto en equipo con compañeros de clase"
+      "en": "Student team, then finished on my own",
+      "es": "Equipo de estudiantes, después terminado por mi cuenta"
     },
     "stack": [
       "Next.js",
       "React",
       "Tailwind CSS",
       "Framer Motion",
-      "Keen Slider",
+      "Node.js test runner",
+      "axe",
       "JavaScript"
     ],
     "highlights": {
       "en": [
-        "Wrote the first version of the site, from the navigation bar to the mission, vision and history section",
-        "Built the academic offer slider with a program filter and an animated card grid",
-        "Created the virtual campus tour components for the campus, the laboratories and the map",
-        "Organized the components by page and integrated the hero video and the social buttons"
+        "Finished every pending page and rebuilt the site on a design system taken from the university shield",
+        "Built a degree explorer with everyday word search, filters that can be shared and a comparison of up to three degrees",
+        "Turned the fees, grading rules and calendar of the 2025 catalog into two calculators and an interactive calendar, with tested logic",
+        "Redrew the campus plan as an interactive map with 18 places",
+        "Made menus, search suggestions, tabs and dialogs work with a keyboard, with labels for screen readers",
+        "In the original team version, wrote the first base of the site, the academic offer slider and the campus tour components"
       ],
       "es": [
-        "Escribí la primera versión del sitio, desde la barra de navegación hasta la sección de misión, visión e historia",
-        "Construí el slider de oferta académica con filtro por programa y cuadrícula animada",
-        "Creé los componentes del recorrido virtual del campus, los laboratorios y el mapa",
-        "Organicé los componentes por página e integré el video de portada y los botones sociales"
+        "Terminé todas las páginas pendientes y rehice el sitio sobre un sistema de diseño tomado del escudo de la universidad",
+        "Construí un explorador de carreras con búsqueda por palabras de uso común, filtros que se pueden compartir y comparación de hasta tres carreras",
+        "Convertí los aranceles, las reglas de notas y el calendario del catálogo 2025 en dos calculadoras y un calendario interactivo, con la lógica probada",
+        "Redibujé el plano del campus como un mapa interactivo con 18 lugares",
+        "Hice que los menús, las sugerencias, las pestañas y los diálogos funcionen con teclado, con etiquetas para lectores de pantalla",
+        "En la versión original del equipo, escribí la primera base del sitio, el slider de oferta académica y los componentes del recorrido"
       ]
     },
     "links": {
@@ -535,20 +636,60 @@
     },
     "images": [
       "cover.png",
-      "convenios.png"
+      "oferta.png",
+      "carreras.png",
+      "aranceles.png",
+      "calendario.png",
+      "campus.png",
+      "movil.png",
+      "antes.png"
     ],
     "imageAlt": {
       "en": [
-        "Academic offer section with a program filter and an animated grid",
-        "Partner agreements carousel and footer of the site"
+        "Home page with a degree search over an aerial photo of the campus",
+        "Home page section with the five schools and the six engineering and technical degrees",
+        "Degree explorer with filters and three degrees ready to compare",
+        "Term cost calculator with the total and every charge",
+        "2025 academic calendar with enrollment, exams and payments marked",
+        "Interactive campus map zoomed in on a building with its contents",
+        "Four phone views with the home page, the degree explorer, the calendar and the campus map",
+        "Original version, with the academic offer section and its program filter"
       ],
       "es": [
-        "Sección de oferta académica con filtro por programa y cuadrícula animada",
-        "Carrusel de convenios y pie de página del sitio"
+        "Página de inicio con buscador de carreras sobre una foto aérea del campus",
+        "Sección de la portada con las cinco facultades y las seis carreras de ingeniería y técnicas",
+        "Explorador de carreras con filtros y tres carreras listas para comparar",
+        "Calculadora del costo de un ciclo con el total y cada cargo",
+        "Calendario académico 2025 con inscripción, exámenes y pagos marcados",
+        "Plano interactivo del campus acercado a un edificio con lo que tiene adentro",
+        "Cuatro vistas en el teléfono con el inicio, el explorador, el calendario y el plano",
+        "Versión original, con la sección de oferta académica y su filtro por programa"
       ]
     },
     "status": "ready",
-    "year": 2025,
+    "year": 2026,
+    "compare": {
+      "before": {
+        "src": "/projects/uso-website/antes.webp",
+        "srcSmall": "/projects/uso-website/antes-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Original version, with the academic offer section and its program filter",
+          "es": "Versión original, con la sección de oferta académica y su filtro por programa"
+        }
+      },
+      "after": {
+        "src": "/projects/uso-website/oferta.webp",
+        "srcSmall": "/projects/uso-website/oferta-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Home page section with the five schools and the six engineering and technical degrees",
+          "es": "Sección de la portada con las cinco facultades y las seis carreras de ingeniería y técnicas"
+        }
+      }
+    },
     "media": [
       {
         "src": "/projects/uso-website/cover.webp",
@@ -556,18 +697,68 @@
         "width": 1600,
         "height": 900,
         "alt": {
-          "en": "Academic offer section with a program filter and an animated grid",
-          "es": "Sección de oferta académica con filtro por programa y cuadrícula animada"
+          "en": "Home page with a degree search over an aerial photo of the campus",
+          "es": "Página de inicio con buscador de carreras sobre una foto aérea del campus"
         }
       },
       {
-        "src": "/projects/uso-website/convenios.webp",
-        "srcSmall": "/projects/uso-website/convenios-800.webp",
+        "src": "/projects/uso-website/oferta.webp",
+        "srcSmall": "/projects/uso-website/oferta-800.webp",
         "width": 1600,
         "height": 900,
         "alt": {
-          "en": "Partner agreements carousel and footer of the site",
-          "es": "Carrusel de convenios y pie de página del sitio"
+          "en": "Home page section with the five schools and the six engineering and technical degrees",
+          "es": "Sección de la portada con las cinco facultades y las seis carreras de ingeniería y técnicas"
+        }
+      },
+      {
+        "src": "/projects/uso-website/carreras.webp",
+        "srcSmall": "/projects/uso-website/carreras-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Degree explorer with filters and three degrees ready to compare",
+          "es": "Explorador de carreras con filtros y tres carreras listas para comparar"
+        }
+      },
+      {
+        "src": "/projects/uso-website/aranceles.webp",
+        "srcSmall": "/projects/uso-website/aranceles-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Term cost calculator with the total and every charge",
+          "es": "Calculadora del costo de un ciclo con el total y cada cargo"
+        }
+      },
+      {
+        "src": "/projects/uso-website/calendario.webp",
+        "srcSmall": "/projects/uso-website/calendario-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "2025 academic calendar with enrollment, exams and payments marked",
+          "es": "Calendario académico 2025 con inscripción, exámenes y pagos marcados"
+        }
+      },
+      {
+        "src": "/projects/uso-website/campus.webp",
+        "srcSmall": "/projects/uso-website/campus-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Interactive campus map zoomed in on a building with its contents",
+          "es": "Plano interactivo del campus acercado a un edificio con lo que tiene adentro"
+        }
+      },
+      {
+        "src": "/projects/uso-website/movil.webp",
+        "srcSmall": "/projects/uso-website/movil-800.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": {
+          "en": "Four phone views with the home page, the degree explorer, the calendar and the campus map",
+          "es": "Cuatro vistas en el teléfono con el inicio, el explorador, el calendario y el plano"
         }
       }
     ]

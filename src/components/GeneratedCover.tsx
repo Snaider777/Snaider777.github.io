@@ -18,16 +18,16 @@ export function GeneratedCover({ project, lang, large = false }: { project: Proj
         backgroundSize: '100% 100%, 28px 28px, 28px 28px',
       }}
     >
-      <span className="flex w-fit gap-2 rounded-full border border-border bg-card/80 px-2.5 py-0.5 font-mono text-[0.7rem] text-muted-fg">
+      <span className="flex w-fit gap-2 label rounded border border-border bg-card/80 px-2 py-0.5 text-xs text-muted-fg">
         <span>{dict[lang].categories[project.category]}</span>
         <span>{project.year}</span>
       </span>
       <div>
-        <p className={`font-semibold leading-tight tracking-tight text-fg text-balance ${large ? 'text-2xl sm:text-4xl' : 'text-xl'}`}>
+        <p className={`title text-fg text-balance ${large ? 'text-2xl sm:text-4xl' : 'text-xl'}`}>
           {project.title[lang]}
         </p>
         {project.stack.length > 0 && (
-          <p className={`mt-3 font-mono text-muted-fg ${large ? 'text-sm' : 'text-[0.7rem]'}`}>
+          <p className={`label mt-3 text-muted-fg ${large ? 'text-base' : 'text-xs'}`}>
             {project.stack.slice(0, large ? 6 : 4).join(' / ')}
           </p>
         )}

@@ -49,34 +49,36 @@ const local: PortfolioEntry[] = [
     year: 2025,
     case: {
       problem: {
-        en: 'The class challenge was to propose a modern, responsive website for the university that makes it easy to explore its programs, faculties and campus.',
-        es: 'El reto de la clase era proponer un sitio moderno y adaptable para la universidad que facilitara conocer sus carreras, sus facultades y su campus.',
+        en: 'The team version showed the idea but left half of the menu empty. The admission pages had no content, several degrees shared the same text and the campus tour had no map. Someone who wanted to study there could not find out what a degree costs or when to enroll.',
+        es: 'La versión del equipo mostraba la idea, pero dejaba vacía la mitad del menú. Las páginas de admisión no tenían contenido, varias carreras repetían el mismo texto y el recorrido no tenía mapa. Quien quería estudiar ahí no podía saber cuánto cuesta una carrera ni cuándo inscribirse.',
       },
       architecture: [
-        { label: { en: 'Browser', es: 'Navegador' }, items: { en: ['Desktop', 'Mobile'], es: ['Computadora', 'Teléfono'] } },
-        { label: { en: 'Next.js App Router', es: 'Next.js App Router' }, items: { en: ['Home', 'Academic programs', 'Institution', 'Campus tour'], es: ['Inicio', 'Oferta académica', 'Institución', 'Recorrido'] } },
-        { label: { en: 'React components', es: 'Componentes React' }, items: { en: ['Sliders', 'Sections', 'Navigation'], es: ['Carruseles', 'Secciones', 'Navegación'] } },
-        { label: { en: 'Static assets', es: 'Recursos estáticos' }, items: { en: ['Images', 'Videos'], es: ['Imágenes', 'Videos'] } },
+        { label: { en: '2025 catalog', es: 'Catálogo 2025' }, items: { en: ['Degrees', 'Fees', 'Calendar', 'Rules'], es: ['Carreras', 'Aranceles', 'Calendario', 'Reglamentos'] } },
+        { label: { en: 'Tested logic', es: 'Lógica probada' }, items: { en: ['Costs', 'Grades', 'Dates', 'Search'], es: ['Costos', 'Notas', 'Fechas', 'Búsqueda'] } },
+        { label: { en: 'Next.js static pages', es: 'Páginas estáticas de Next.js' }, items: { en: ['Degrees', 'Admission', 'Institution'], es: ['Carreras', 'Admisión', 'Institución'] } },
+        { label: { en: 'Browser', es: 'Navegador' }, items: { en: ['Phone', 'Computer', 'Keyboard'], es: ['Teléfono', 'Computadora', 'Teclado'] } },
       ],
       features: {
         en: [
-          'Home page with a video intro, academic programs, agreements and news.',
-          'Academic programs catalog filtered by faculty.',
-          'Faculty pages with their own routes.',
-          'Virtual campus tour with labs, spaces and a map.',
-          'Responsive layout for phones and desktops.',
+          'Degree search that understands words like lawyer or programming and suggests results while typing.',
+          'Comparison of up to three degrees, with a link that keeps the filters.',
+          'Term cost calculator for new students, current students and graduate programs.',
+          'Academic calendar by month or as a list, filtered by enrollment, exams, payments or holidays.',
+          'Calculator for the grade needed in the final exam, based on the university regulation.',
+          'Campus map that zooms in on each building and lists what is inside.',
         ],
         es: [
-          'Página de inicio con video de entrada, oferta académica, convenios y noticias.',
-          'Catálogo de carreras filtrado por facultad.',
-          'Páginas de cada facultad con sus propias rutas.',
-          'Recorrido virtual por el campus con laboratorios, espacios y mapa.',
-          'Diseño adaptable para teléfonos y computadoras.',
+          'Búsqueda de carreras que entiende palabras como abogado o programación y sugiere resultados mientras escribes.',
+          'Comparación de hasta tres carreras, con un enlace que guarda los filtros.',
+          'Calculadora del costo de un ciclo para nuevo ingreso, estudiantes activos y maestrías.',
+          'Calendario académico por mes o en lista, filtrado por inscripción, exámenes, pagos o asuetos.',
+          'Calculadora de la nota que se necesita en el examen final, según el reglamento de la universidad.',
+          'Plano del campus que se acerca a cada edificio y muestra lo que hay adentro.',
         ],
       },
       outcome: {
-        en: 'The team delivered a working proposal for the class. It gave me practice with Next.js routing, reusable components and working with Git branches in a team.',
-        es: 'El equipo entregó una propuesta funcional para la clase. Me dio práctica con las rutas de Next.js, los componentes reutilizables y el trabajo con ramas de Git en equipo.',
+        en: 'The site now covers every section the team had planned, with 17 degree pages and data taken from the official catalog. It remains an academic project and is not the official site of the university.',
+        es: 'El sitio ya cubre todas las secciones que el equipo había planeado, con 17 páginas de carreras y datos tomados del catálogo oficial. Sigue siendo un proyecto académico y no es el sitio oficial de la universidad.',
       },
     },
   },
@@ -120,32 +122,36 @@ const local: PortfolioEntry[] = [
     year: 2025,
     case: {
       problem: {
-        en: 'The program asked for a single place where the university could see its strategic goals, the indicators under each goal and how far along each one is.',
-        es: 'El programa pedía un solo lugar donde la universidad pudiera ver sus objetivos estratégicos, los indicadores de cada objetivo y cuánto ha avanzado cada uno.',
+        en: 'The team version could list objectives and edit percentages, but most of the menu had no pages behind it. The total was hard to trust because every objective counted the same, and nothing showed how one objective affects another.',
+        es: 'La versión del equipo podía listar objetivos y editar porcentajes, pero casi todo el menú no tenía páginas detrás. El total era difícil de creer porque todos los objetivos contaban igual, y nada mostraba cómo un objetivo afecta a otro.',
       },
       architecture: [
-        { label: { en: 'Browser', es: 'Navegador' }, items: ['React SPA'] },
-        { label: { en: 'Routing', es: 'Rutas' }, items: { en: ['React Router', 'Protected routes'], es: ['React Router', 'Rutas protegidas'] } },
-        { label: { en: 'Views', es: 'Vistas' }, items: { en: ['Login', 'Sidebar', 'Tree grid', 'Charts'], es: ['Inicio de sesión', 'Menú lateral', 'Tabla jerárquica', 'Gráficas'] } },
-        { label: { en: 'Backend', es: 'Backend' }, items: { en: ['REST API', 'User session'], es: ['API REST', 'Sesión de usuario'] } },
+        { label: { en: 'Views', es: 'Vistas' }, items: { en: ['Objectives', 'Strategy map', 'Tasks', 'Roles'], es: ['Objetivos', 'Mapa estratégico', 'Tareas', 'Roles'] } },
+        { label: { en: 'Shared state', es: 'Estado compartido' }, items: { en: ['Reducer', 'Undo', 'Permissions'], es: ['Reducer', 'Deshacer', 'Permisos'] } },
+        { label: { en: 'Tested rules', es: 'Reglas probadas' }, items: { en: ['Weighted progress', 'Plan', 'Status'], es: ['Avance por peso', 'Plan', 'Estado'] } },
+        { label: { en: 'Browser storage', es: 'Datos en el navegador' }, items: { en: ['Demo data', 'Settings'], es: ['Datos de prueba', 'Ajustes'] } },
       ],
       features: {
         en: [
-          'Sign in and sign out with protected pages.',
-          'Sidebar navigation with the signed in user.',
-          'Tree grid of goals and indicators with editable progress.',
-          'Cards and charts that summarize progress.',
+          'Objectives in a tree with sorting, search, filters and editing inside the cell.',
+          'Strategy map that reads from causes to effects and highlights the chain of one objective.',
+          'Progress compared with the plan, by perspective and month by month.',
+          'Detail of each objective with sub objectives, tasks and activity in their own routes.',
+          'Tasks, users, roles, notifications and a quick search with the keyboard.',
+          'Light and dark themes, and a layout made for phones.',
         ],
         es: [
-          'Inicio y cierre de sesión con páginas protegidas.',
-          'Navegación lateral con el usuario conectado.',
-          'Tabla jerárquica de objetivos e indicadores con avance editable.',
-          'Tarjetas y gráficas que resumen el avance.',
+          'Objetivos en un árbol con orden, búsqueda, filtros y edición en la celda.',
+          'Mapa estratégico que se lee de causas a efectos y resalta la cadena de un objetivo.',
+          'Avance comparado con el plan, por perspectiva y mes a mes.',
+          'Detalle de cada objetivo con sub objetivos, tareas y actividad en sus propias rutas.',
+          'Tareas, usuarios, roles, notificaciones y una búsqueda rápida con el teclado.',
+          'Temas claro y oscuro, y un diseño pensado para el teléfono.',
         ],
       },
       outcome: {
-        en: 'The team built a working prototype during the program. It was my first project coordinating a shared codebase with several branches and reviewers.',
-        es: 'El equipo construyó un prototipo funcional durante el programa. Fue mi primer proyecto coordinando una base de código compartida con varias ramas y revisores.',
+        en: 'Every option in the menu now opens a working page, and the total explains itself because the weight of each objective is visible. It runs in the browser with made up data, without a server.',
+        es: 'Cada opción del menú ya abre una página que funciona, y el total se explica solo porque el peso de cada objetivo está a la vista. Corre en el navegador con datos inventados, sin servidor.',
       },
     },
   },
@@ -263,7 +269,8 @@ function merge(): Project[] {
   for (const entry of [...imported, ...importedDrafts] as unknown as Project[]) {
     const own = bySlug.get(entry.slug)
     const clean = Object.fromEntries(Object.entries(entry).filter(([, v]) => v !== undefined && v !== null)) as Project
-    bySlug.set(entry.slug, own ? { ...own, ...clean } : entry)
+    // Una entrada real deja de ser provisional aunque reemplace a un `placeholder`.
+    bySlug.set(entry.slug, own ? { ...own, ...clean, placeholder: entry.placeholder ?? false } : entry)
   }
   return [...bySlug.values()]
 }
@@ -273,7 +280,7 @@ const order = { work: 0, freelance: 1, personal: 2, academic: 3 } as const
 export const projects: Project[] = merge()
   .filter((p) => SHOW_DRAFTS || p.status === 'ready')
   .sort((a, b) => {
-    if (a.placeholder !== b.placeholder) return a.placeholder ? 1 : -1
+    if (Boolean(a.placeholder) !== Boolean(b.placeholder)) return a.placeholder ? 1 : -1
     if (order[a.category] !== order[b.category]) return order[a.category] - order[b.category]
     return Number(b.year) - Number(a.year)
   })

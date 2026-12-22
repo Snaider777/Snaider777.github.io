@@ -27,6 +27,12 @@ export interface ProjectImage {
   alt?: Localized
 }
 
+/** Versión anterior y versión nueva de la misma pantalla. */
+export interface ProjectCompare {
+  before: ProjectImage
+  after: ProjectImage
+}
+
 /** Esquema compartido de portfolio-entry.json, más campos opcionales del portafolio. */
 export interface PortfolioEntry {
   slug: string
@@ -53,6 +59,7 @@ export interface PortfolioEntry {
 /** Entrada lista para mostrar. */
 export interface Project extends PortfolioEntry {
   media: ProjectImage[]
+  compare?: ProjectCompare
   /** HTML del caso de estudio en markdown, convertido al importar. */
   caseHtml?: Partial<Localized>
 }
