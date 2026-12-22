@@ -2,6 +2,8 @@
 @import '@fontsource-variable/archivo/wdth.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Teléfono acostado. */
+@custom-variant short (@media (min-width: 40rem) and (max-width: 63.99rem) and (max-height: 500px));
 
 /* Arial ajustada al ancho de Archivo, para que la página no salte cuando llega la fuente. */
 @font-face {
@@ -107,12 +109,16 @@
     scroll-behavior: smooth;
     scroll-padding-top: 4rem;
     -webkit-text-size-adjust: 100%;
+    /* Respuesta visible al tocar. Tailwind la deja transparente. */
+    -webkit-tap-highlight-color: color-mix(in oklab, var(--accent) 20%, transparent);
   }
   body {
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);
     line-height: 1.6;
+    /* Solo parte una palabra cuando no cabe, por ejemplo con la letra al 200% en el teléfono. */
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
   }
   :focus-visible {
@@ -165,13 +171,17 @@
       background-color 0.2s,
       border-color 0.2s,
       color 0.2s,
-      translate 0.2s var(--ease);
+      translate 0.2s var(--ease),
+      scale 0.1s;
   }
-  .btn:hover {
-    translate: 0 -2px;
+  @media (hover: hover) {
+    .btn:hover {
+      translate: 0 -2px;
+    }
   }
   .btn:active {
     translate: 0 0;
+    scale: 0.98;
   }
   .btn-primary {
     background: var(--accent-btn);
@@ -209,6 +219,7 @@
     font-size: 0.9375rem;
     font-weight: 520;
     color: var(--muted-fg);
+    white-space: nowrap;
     transition: color 0.2s;
   }
   .nav-link::after {
@@ -246,12 +257,12 @@
   }
   .panel .btn-secondary {
     border-color: rgb(255 255 255 / 0.55);
-    background: transparent;
+    background: var(--panel);
     color: #ffffff;
   }
   .panel .btn-secondary:hover {
     border-color: #ffffff;
-    background: rgb(255 255 255 / 0.12);
+    background: color-mix(in oklab, var(--panel), #ffffff 12%);
     color: #ffffff;
   }
 
@@ -406,16 +417,16 @@
   }
   [data-kind='card'][data-reveal='in'] .card-cover {
     clip-path: inset(0 round 0.625rem);
-    transition: clip-path 0.9s var(--ease) calc(var(--i, 0) * 110ms);
+    transition: clip-path 0.5s var(--ease) calc(var(--i, 0) * 60ms);
   }
   [data-kind='card'][data-reveal='in'] .card-cover > * {
-    transition: scale 1.1s var(--ease) calc(var(--i, 0) * 110ms);
+    transition: scale 0.8s var(--ease) calc(var(--i, 0) * 60ms);
   }
   [data-kind='card'][data-reveal='in'] .card-body {
     transition:
-      opacity 0.6s var(--ease),
-      transform 0.6s var(--ease);
-    transition-delay: calc(220ms + var(--i, 0) * 110ms);
+      opacity 0.35s var(--ease),
+      transform 0.35s var(--ease);
+    transition-delay: calc(80ms + var(--i, 0) * 60ms);
   }
 
   /* Filas de habilidades. Se traza la línea y después entra el contenido. */
@@ -549,6 +560,9 @@
   .btn:hover {
     translate: none;
   }
+  .btn:active {
+    scale: none;
+  }
 }
 
 /* En alto contraste de Windows los fondos desaparecen, así que el estado se marca con el borde. */
@@ -571,6 +585,44 @@
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+  }
+  /* El papel es blanco en los dos temas. */
+  :root,
+  .dark {
+    --bg: #fff;
+    --fg: #10142e;
+    --card: #fff;
+    --muted: #fff;
+    --muted-fg: #3a4060;
+    --border: #c5cadd;
+    --accent: #2f3a9e;
+    --accent-soft: #fff;
+    color-scheme: light;
+  }
+  .site-header {
+    position: static;
+  }
+  .site-header nav,
+  .site-header button {
+    display: none;
+  }
+  /* En papel no hay línea que arrastrar, así que las dos versiones van lado a lado. */
+  .compare.compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    aspect-ratio: auto;
+  }
+  .compare.compare img {
+    position: static;
+    height: auto;
+  }
+  .compare .compare-before {
+    order: -1;
+  }
+  .compare .compare-range,
+  .compare .compare-line {
+    display: none !important;
   }
 }
 
@@ -636,21 +688,31 @@
   outline-offset: 3px;
 }
 
+/* Mismos tamaños que los casos hechos con componentes. */
 .prose-case h2 {
-  font-size: 1.625rem;
-  font-stretch: 112%;
+  font-size: 1.5rem;
+  font-stretch: 108%;
   font-weight: 640;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.012em;
   line-height: 1.2;
   margin: 3.5rem 0 1rem;
+}
+@media (min-width: 40rem) {
+  .prose-case h2 {
+    font-size: 1.875rem;
+  }
 }
 .prose-case > :first-child {
   margin-top: 0;
 }
+/* Lo que sigue al diagrama de arquitectura cuando empieza con otro título. */
+.prose-rest > h2:first-child {
+  margin-top: 3.5rem;
+}
 .prose-case p,
 .prose-case li {
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: 1.125rem;
+  line-height: 1.625;
 }
 .prose-case li + li {
   margin-top: 0.4rem;

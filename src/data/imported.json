@@ -62,6 +62,110 @@
     },
     "status": "ready",
     "year": 2026,
+    "proof": {
+      "en": "Security, deployment and maintenance by me. 133 lab templates and 69 automated tests",
+      "es": "Seguridad, despliegue y mantenimiento a mi cargo. 133 plantillas de laboratorio y 69 pruebas automatizadas"
+    },
+    "case": {
+      "architecture": [
+        {
+          "label": {
+            "en": "Staff in the browser",
+            "es": "Personal en el navegador"
+          },
+          "items": {
+            "en": [
+              "Reception",
+              "Doctors",
+              "Dentistry",
+              "Clinical lab",
+              "Cash desk"
+            ],
+            "es": [
+              "Recepción",
+              "Médicos",
+              "Odontología",
+              "Laboratorio",
+              "Caja"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": "React web app",
+            "es": "Aplicación web en React"
+          },
+          "items": {
+            "en": [
+              "Menus by permission",
+              "Patient record",
+              "Lab templates",
+              "Printable PDF reports"
+            ],
+            "es": [
+              "Menú según permisos",
+              "Expediente del paciente",
+              "Plantillas de laboratorio",
+              "Reportes en PDF"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": "Edge",
+            "es": "Borde"
+          },
+          "items": {
+            "en": [
+              "CDN with firewall",
+              "Nginx reverse proxy"
+            ],
+            "es": [
+              "CDN con firewall",
+              "Proxy inverso Nginx"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": "Express REST API",
+            "es": "API REST en Express"
+          },
+          "items": {
+            "en": [
+              "Session in JWT cookie",
+              "Role permissions",
+              "Validation and rate limit",
+              "Domain services"
+            ],
+            "es": [
+              "Sesión con JWT en cookie",
+              "Permisos por rol",
+              "Validación y límite de intentos",
+              "Servicios del dominio"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": "Data in Docker on a Linux server",
+            "es": "Datos en Docker sobre un servidor Linux"
+          },
+          "items": {
+            "en": [
+              "PostgreSQL with Sequelize",
+              "Audit table",
+              "Daily backups"
+            ],
+            "es": [
+              "PostgreSQL con Sequelize",
+              "Tabla de auditoría",
+              "Respaldos diarios"
+            ]
+          }
+        }
+      ]
+    },
     "media": [
       {
         "src": "/projects/clinic-management-system/cover.webp",
@@ -70,9 +174,10 @@
         "height": 900
       }
     ],
+    "social": "/projects/clinic-management-system/og.jpg",
     "caseHtml": {
-      "en": "<p>Freelance team project. 2026. The repository is private to the client, so this case study does not include source code or any data from the clinic.</p>\n<h2>The problem</h2>\n<p>A private medical center offering general medicine, dentistry and a clinical lab needed one system for patient records, consultations, dental history, lab results, inventory and the cash desk. Each staff member had to see only what their role allows, and lab results had to print in a clear and reliable format for patients.</p>\n<h2>The solution</h2>\n<p>A web application with a REST API and a PostgreSQL database, with configurable users, roles and permissions. The lab runs on dynamic templates, so the clinic can add a new test without touching code. The system is in production at the clinic.</p>\n<h2>My role</h2>\n<p>I worked on a small development team. I started on the backend and then took over security, the production deployment and maintenance. I also made frontend changes whenever a feature needed to be built end to end.</p>\n<ul>\n<li>Users, roles and permissions, with a permission check on every API route</li>\n<li>Dynamic lab templates and result entry</li>\n<li>Medical consultations, dental history and the patient record</li>\n<li>Audit and cash desk modules with daily closing</li>\n<li>Installment billing, patient balances and 80 mm ticket printing</li>\n<li>Inventory with categories and price per box</li>\n<li>Docker containers for the backend and the frontend</li>\n<li>Full security review of the system and fixes in order of severity</li>\n<li>Loading 133 lab test templates into production, with a backup first and a local test on a copy of the schema</li>\n<li>Lab report in table format, with multi-page PDF and dates without time zone drift</li>\n<li>11 videos and 11 PDF guides for the staff, recorded with synthetic data</li>\n</ul>\n<h2>Architecture</h2>\n<p><img src=\"/projects/clinic-management-system/architecture.en.svg\" alt=\"Architecture diagram\" width=\"1200\" height=\"820\" loading=\"lazy\" decoding=\"async\"></p>\n<p>Staff use a web app built with React. Requests go through a CDN with a firewall and then through an Nginx reverse proxy to the Express API. The API validates the session, role permissions, input data and the login attempt limit before reaching the services. The services use Sequelize on PostgreSQL and write sensitive actions to an audit table. Everything runs in Docker containers on a Linux server with daily backups.</p>\n<h2>Stack</h2>\n<p>Node.js, Express 5, Sequelize, PostgreSQL, JWT in a cookie, bcrypt, Helmet, express-rate-limit, express-validator, React 19, Vite, Material UI, jsPDF, Docker, Docker Compose, Nginx and Cloudflare.</p>\n<h2>Main features</h2>\n<ul>\n<li>Patient record with consultations, dentistry and results in a single view</li>\n<li>Lab with templates the clinic creates and orders without technical help</li>\n<li>Lab reports and the full patient record ready to print or download as PDF</li>\n<li>Cash desk with installment payments, outstanding balance, tickets and end of day closing</li>\n<li>Inventory with categories, prices and dispatches</li>\n<li>Dashboard with KPIs and a waiting list</li>\n<li>Menus and screens based on each user&#39;s permissions</li>\n<li>Patients cannot be deleted through the API, so their history is preserved</li>\n</ul>\n<h2>Quality</h2>\n<ul>\n<li>69 automated tests with the Node.js test runner covering security, patient records, inventory, balances and tickets</li>\n<li>Security tests check that sensitive routes require a session and the right permissions</li>\n<li>Security review with findings from critical to low severity and an ordered fix plan</li>\n<li>Every data change in production is tested locally first on a copy of the schema</li>\n<li>Lab results reviewed together with the clinic staff before printing real results</li>\n</ul>\n<h2>Deployments and maintenance</h2>\n<p>The system runs in containers with Docker Compose. The backend only receives traffic through the proxy and the CDN, and the key that signs sessions lives outside the code. Before each change I back up the server and the database, apply the change and verify that production runs the same version as the repository. The login attempt limit is counted per user so one mistake does not lock out the whole clinic. I provide ongoing maintenance with improvements the clinic asks for, such as installment billing and tickets.</p>\n<h2>Outcome</h2>\n<p>The system is in production at the clinic, with the security fixes applied, 133 lab templates loaded and the staff trained with video and PDF tutorials.</p>\n",
-      "es": "<p>Proyecto freelance en equipo. 2026. Repositorio privado del cliente, por eso este caso no incluye código fuente ni datos de la clínica.</p>\n<h2>El problema</h2>\n<p>Un centro clínico privado con medicina general, odontología y laboratorio clínico necesitaba un solo sistema para sus expedientes, consultas, historial dental, resultados de laboratorio, inventario y caja. Cada persona del equipo debía ver solo lo que le corresponde según su rol, y los resultados de laboratorio tenían que imprimirse con un formato claro y confiable para los pacientes.</p>\n<h2>La solución</h2>\n<p>Una aplicación web con una API REST y una base de datos PostgreSQL, con usuarios, roles y permisos configurables. El laboratorio funciona con plantillas dinámicas, de modo que la clínica puede crear un examen nuevo sin tocar código. El sistema está en producción en la clínica.</p>\n<h2>Mi rol</h2>\n<p>Trabajé en un equipo pequeño de desarrollo. Empecé en el backend y después llevé la seguridad, el despliegue en producción y el mantenimiento. También hice cambios de frontend cuando una función lo pedía de punta a punta.</p>\n<ul>\n<li>Usuarios, roles y permisos, con la revisión de permisos en cada ruta de la API</li>\n<li>Plantillas dinámicas de laboratorio y captura de resultados</li>\n<li>Consultas médicas, historial odontológico y expediente del paciente</li>\n<li>Módulos de auditoría y de caja con cierre diario</li>\n<li>Cobros en cuotas, saldo por paciente e impresión de tickets de 80 mm</li>\n<li>Inventario con categorías y precio por caja</li>\n<li>Contenedores con Docker para el backend y el frontend</li>\n<li>Revisión de seguridad completa del sistema y corrección de los hallazgos por orden de gravedad</li>\n<li>Carga de 133 plantillas de examen en producción, con respaldo previo y prueba local sobre una copia del esquema</li>\n<li>Reporte de laboratorio en tabla, con PDF de varias páginas y fechas sin desfase</li>\n<li>11 videos y 11 guías en PDF para el personal, grabados con datos ficticios</li>\n</ul>\n<h2>Arquitectura</h2>\n<p><img src=\"/projects/clinic-management-system/architecture.es.svg\" alt=\"Diagrama de arquitectura\" width=\"1200\" height=\"820\" loading=\"lazy\" decoding=\"async\"></p>\n<p>El personal usa una aplicación web hecha en React. Las peticiones pasan por una CDN con firewall y luego por un proxy inverso Nginx hasta la API en Express. La API valida la sesión, los permisos del rol, los datos de entrada y el límite de intentos antes de llegar a los servicios. Los servicios usan Sequelize sobre PostgreSQL y registran las acciones sensibles en una tabla de auditoría. Todo corre en contenedores Docker en un servidor Linux con respaldos diarios.</p>\n<h2>Stack</h2>\n<p>Node.js, Express 5, Sequelize, PostgreSQL, JWT en cookie, bcrypt, Helmet, express-rate-limit, express-validator, React 19, Vite, Material UI, jsPDF, Docker, Docker Compose, Nginx y Cloudflare.</p>\n<h2>Funciones principales</h2>\n<ul>\n<li>Expediente del paciente con consultas, odontología y resultados en una sola vista</li>\n<li>Laboratorio con plantillas que la clínica crea y ordena sin ayuda técnica</li>\n<li>Reportes de laboratorio y expediente completo listos para imprimir o descargar en PDF</li>\n<li>Caja con pagos en cuotas, saldo pendiente, tickets y cierre del día</li>\n<li>Inventario con categorías, precios y despachos</li>\n<li>Panel con indicadores y lista de espera</li>\n<li>Menú y pantallas según los permisos de cada usuario</li>\n<li>Los pacientes no se pueden eliminar desde la API, para conservar su historial</li>\n</ul>\n<h2>Calidad</h2>\n<ul>\n<li>69 pruebas automatizadas con el runner de pruebas de Node.js para seguridad, expedientes, inventario, saldos y tickets</li>\n<li>Las pruebas de seguridad comprueban que las rutas sensibles exigen sesión y permisos</li>\n<li>Revisión de seguridad con hallazgos de gravedad crítica a baja y un plan de corrección en orden</li>\n<li>Todo cambio de datos en producción se prueba antes en local sobre una copia del esquema</li>\n<li>Revisión de los resultados de laboratorio junto con el personal de la clínica antes de imprimir resultados reales</li>\n</ul>\n<h2>Despliegues y mantenimiento</h2>\n<p>El sistema corre en contenedores con Docker Compose. El backend solo recibe tráfico a través del proxy y la CDN, y la clave que firma las sesiones vive fuera del código. Antes de cada cambio se hace un respaldo del servidor y de la base de datos, se aplica el cambio y se verifica que producción corre la misma versión que el repositorio. El límite de intentos de inicio de sesión se cuenta por usuario para que un error no bloquee a toda la clínica. Doy mantenimiento continuo con mejoras que pide la clínica, como los cobros en cuotas y los tickets.</p>\n<h2>Resultado</h2>\n<p>El sistema está en producción en la clínica, con las correcciones de seguridad aplicadas, 133 plantillas de laboratorio cargadas y el personal capacitado con tutoriales en video y en PDF.</p>\n"
+      "en": "<p>Freelance team project. 2026. The repository is private to the client, so this case study does not include source code or any data from the clinic.</p>\n<h2>Problem</h2>\n<p>A private medical center offering general medicine, dentistry and a clinical lab needed one system for patient records, consultations, dental history, lab results, inventory and the cash desk. Each staff member had to see only what their role allows, and lab results had to print in a clear and reliable format for patients.</p>\n<h2>Solution</h2>\n<p>A web application with a REST API and a PostgreSQL database, with configurable users, roles and permissions. The lab runs on dynamic templates, so the clinic can add a new test without touching code. The system is in production at the clinic.</p>\n<h2>My role</h2>\n<p>I worked on a small development team. I started on the backend and then took over security, the production deployment and maintenance. I also made frontend changes whenever a feature needed to be built end to end.</p>\n<ul>\n<li>Users, roles and permissions, with a permission check on every API route</li>\n<li>Dynamic lab templates and result entry</li>\n<li>Medical consultations, dental history and the patient record</li>\n<li>Audit and cash desk modules with daily closing</li>\n<li>Installment billing, patient balances and 80 mm ticket printing</li>\n<li>Inventory with categories and price per box</li>\n<li>Docker containers for the backend and the frontend</li>\n<li>Full security review of the system and fixes in order of severity</li>\n<li>Loading 133 lab test templates into production, with a backup first and a local test on a copy of the schema</li>\n<li>Lab report in table format, with multi-page PDF and dates without time zone drift</li>\n<li>11 videos and 11 PDF guides for the staff, recorded with synthetic data</li>\n</ul>\n<h2>Architecture</h2>\n<p><img src=\"/projects/clinic-management-system/architecture.en.svg\" alt=\"Architecture diagram\" width=\"1200\" height=\"820\" loading=\"lazy\" decoding=\"async\"></p>\n<p>Staff use a web app built with React. Requests go through a CDN with a firewall and then through an Nginx reverse proxy to the Express API. The API validates the session, role permissions, input data and the login attempt limit before reaching the services. The services use Sequelize on PostgreSQL and write sensitive actions to an audit table. Everything runs in Docker containers on a Linux server with daily backups.</p>\n<h2>Stack</h2>\n<p>Node.js, Express 5, Sequelize, PostgreSQL, JWT in a cookie, bcrypt, Helmet, express-rate-limit, express-validator, React 19, Vite, Material UI, jsPDF, Docker, Docker Compose, Nginx and Cloudflare.</p>\n<h2>Features</h2>\n<ul>\n<li>Patient record with consultations, dentistry and results in a single view</li>\n<li>Lab with templates the clinic creates and orders without technical help</li>\n<li>Lab reports and the full patient record ready to print or download as PDF</li>\n<li>Cash desk with installment payments, outstanding balance, tickets and end of day closing</li>\n<li>Inventory with categories, prices and dispatches</li>\n<li>Dashboard with KPIs and a waiting list</li>\n<li>Menus and screens based on each user&#39;s permissions</li>\n<li>Patients cannot be deleted through the API, so their history is preserved</li>\n</ul>\n<h2>Quality</h2>\n<ul>\n<li>69 automated tests with the Node.js test runner covering security, patient records, inventory, balances and tickets</li>\n<li>Security tests check that sensitive routes require a session and the right permissions</li>\n<li>Security review with findings from critical to low severity and an ordered fix plan</li>\n<li>Every data change in production is tested locally first on a copy of the schema</li>\n<li>Lab results reviewed together with the clinic staff before printing real results</li>\n</ul>\n<h2>Deployments and maintenance</h2>\n<p>The system runs in containers with Docker Compose. The backend only receives traffic through the proxy and the CDN, and the key that signs sessions lives outside the code. Before each change I back up the server and the database, apply the change and verify that production runs the same version as the repository. The login attempt limit is counted per user so one mistake does not lock out the whole clinic. I provide ongoing maintenance with improvements the clinic asks for, such as installment billing and tickets.</p>\n<h2>Outcome</h2>\n<p>The system is in production at the clinic, with the security fixes applied, 133 lab templates loaded and the staff trained with video and PDF tutorials.</p>\n",
+      "es": "<p>Proyecto freelance en equipo. 2026. Repositorio privado del cliente, por eso este caso no incluye código fuente ni datos de la clínica.</p>\n<h2>Problema</h2>\n<p>Un centro clínico privado con medicina general, odontología y laboratorio clínico necesitaba un solo sistema para sus expedientes, consultas, historial dental, resultados de laboratorio, inventario y caja. Cada persona del equipo debía ver solo lo que le corresponde según su rol, y los resultados de laboratorio tenían que imprimirse con un formato claro y confiable para los pacientes.</p>\n<h2>Solución</h2>\n<p>Una aplicación web con una API REST y una base de datos PostgreSQL, con usuarios, roles y permisos configurables. El laboratorio funciona con plantillas dinámicas, de modo que la clínica puede crear un examen nuevo sin tocar código. El sistema está en producción en la clínica.</p>\n<h2>Mi rol</h2>\n<p>Trabajé en un equipo pequeño de desarrollo. Empecé en el backend y después llevé la seguridad, el despliegue en producción y el mantenimiento. También hice cambios de frontend cuando una función lo pedía de punta a punta.</p>\n<ul>\n<li>Usuarios, roles y permisos, con la revisión de permisos en cada ruta de la API</li>\n<li>Plantillas dinámicas de laboratorio y captura de resultados</li>\n<li>Consultas médicas, historial odontológico y expediente del paciente</li>\n<li>Módulos de auditoría y de caja con cierre diario</li>\n<li>Cobros en cuotas, saldo por paciente e impresión de tickets de 80 mm</li>\n<li>Inventario con categorías y precio por caja</li>\n<li>Contenedores con Docker para el backend y el frontend</li>\n<li>Revisión de seguridad completa del sistema y corrección de los hallazgos por orden de gravedad</li>\n<li>Carga de 133 plantillas de examen en producción, con respaldo previo y prueba local sobre una copia del esquema</li>\n<li>Reporte de laboratorio en tabla, con PDF de varias páginas y fechas sin desfase</li>\n<li>11 videos y 11 guías en PDF para el personal, grabados con datos ficticios</li>\n</ul>\n<h2>Arquitectura</h2>\n<p><img src=\"/projects/clinic-management-system/architecture.es.svg\" alt=\"Diagrama de arquitectura\" width=\"1200\" height=\"820\" loading=\"lazy\" decoding=\"async\"></p>\n<p>El personal usa una aplicación web hecha en React. Las peticiones pasan por una CDN con firewall y luego por un proxy inverso Nginx hasta la API en Express. La API valida la sesión, los permisos del rol, los datos de entrada y el límite de intentos antes de llegar a los servicios. Los servicios usan Sequelize sobre PostgreSQL y registran las acciones sensibles en una tabla de auditoría. Todo corre en contenedores Docker en un servidor Linux con respaldos diarios.</p>\n<h2>Tecnologías</h2>\n<p>Node.js, Express 5, Sequelize, PostgreSQL, JWT en cookie, bcrypt, Helmet, express-rate-limit, express-validator, React 19, Vite, Material UI, jsPDF, Docker, Docker Compose, Nginx y Cloudflare.</p>\n<h2>Funciones</h2>\n<ul>\n<li>Expediente del paciente con consultas, odontología y resultados en una sola vista</li>\n<li>Laboratorio con plantillas que la clínica crea y ordena sin ayuda técnica</li>\n<li>Reportes de laboratorio y expediente completo listos para imprimir o descargar en PDF</li>\n<li>Caja con pagos en cuotas, saldo pendiente, tickets y cierre del día</li>\n<li>Inventario con categorías, precios y despachos</li>\n<li>Panel con indicadores y lista de espera</li>\n<li>Menú y pantallas según los permisos de cada usuario</li>\n<li>Los pacientes no se pueden eliminar desde la API, para conservar su historial</li>\n</ul>\n<h2>Calidad</h2>\n<ul>\n<li>69 pruebas automatizadas con el runner de pruebas de Node.js para seguridad, expedientes, inventario, saldos y tickets</li>\n<li>Las pruebas de seguridad comprueban que las rutas sensibles exigen sesión y permisos</li>\n<li>Revisión de seguridad con hallazgos de gravedad crítica a baja y un plan de corrección en orden</li>\n<li>Todo cambio de datos en producción se prueba antes en local sobre una copia del esquema</li>\n<li>Revisión de los resultados de laboratorio junto con el personal de la clínica antes de imprimir resultados reales</li>\n</ul>\n<h2>Despliegues y mantenimiento</h2>\n<p>El sistema corre en contenedores con Docker Compose. El backend solo recibe tráfico a través del proxy y la CDN, y la clave que firma las sesiones vive fuera del código. Antes de cada cambio se hace un respaldo del servidor y de la base de datos, se aplica el cambio y se verifica que producción corre la misma versión que el repositorio. El límite de intentos de inicio de sesión se cuenta por usuario para que un error no bloquee a toda la clínica. Doy mantenimiento continuo con mejoras que pide la clínica, como los cobros en cuotas y los tickets.</p>\n<h2>Resultado</h2>\n<p>El sistema está en producción en la clínica, con las correcciones de seguridad aplicadas, 133 plantillas de laboratorio cargadas y el personal capacitado con tutoriales en video y en PDF.</p>\n"
     }
   },
   {
@@ -181,6 +286,10 @@
         }
       }
     },
+    "proof": {
+      "en": "Finished and redesigned on my own, with 25 automated tests",
+      "es": "Terminado y rediseñado por mi cuenta, con 25 pruebas automáticas"
+    },
     "media": [
       {
         "src": "/projects/cmi-dashboard/cover.webp",
@@ -242,7 +351,8 @@
           "es": "Mapa estratégico en modo oscuro con la cadena del objetivo de trámites en línea resaltada"
         }
       }
-    ]
+    ],
+    "social": "/projects/cmi-dashboard/og.jpg"
   },
   {
     "slug": "ev",
@@ -327,6 +437,112 @@
         "Diagrama de arquitectura de EV"
       ]
     },
+    "proof": {
+      "en": "Built on my own, with 480 automated tests",
+      "es": "Hecho por mi cuenta, con 480 pruebas automáticas"
+    },
+    "case": {
+      "architecture": [
+        {
+          "label": {
+            "en": "Voice",
+            "es": "Voz"
+          },
+          "items": {
+            "en": [
+              "Vosk wake word",
+              "whisper.cpp transcription",
+              "Speaker hint",
+              "Piper or Windows TTS"
+            ],
+            "es": [
+              "Palabra de activación Vosk",
+              "Transcripción whisper.cpp",
+              "Pista de hablante",
+              "Voz Piper o Windows"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": "Core",
+            "es": "Núcleo"
+          },
+          "items": {
+            "en": [
+              "Profiles and sessions",
+              "Assistant and planner",
+              "Permission manager",
+              "LLM provider"
+            ],
+            "es": [
+              "Perfiles y sesiones",
+              "Asistente y planificador",
+              "Gestor de permisos",
+              "Proveedor de LLM"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": "Tools",
+            "es": "Herramientas"
+          },
+          "items": {
+            "en": [
+              "Web research",
+              "Brave and Playwright",
+              "Files and apps",
+              "Git and VS Code"
+            ],
+            "es": [
+              "Búsqueda web",
+              "Brave y Playwright",
+              "Archivos y apps",
+              "Git y VS Code"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": "Local data",
+            "es": "Datos locales"
+          },
+          "items": {
+            "en": [
+              "SQLite memory per user",
+              "Shared memory",
+              "config/local.json",
+              "Isolated browser profiles"
+            ],
+            "es": [
+              "Memoria SQLite por usuario",
+              "Memoria compartida",
+              "config/local.json",
+              "Perfiles de navegador aislados"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": "Interfaces",
+            "es": "Interfaces"
+          },
+          "items": {
+            "en": [
+              "Electron window",
+              "System tray",
+              "Text console"
+            ],
+            "es": [
+              "Ventana Electron",
+              "Bandeja del sistema",
+              "Consola de texto"
+            ]
+          }
+        }
+      ]
+    },
     "media": [
       {
         "src": "/projects/ev/cover.webp",
@@ -359,9 +575,10 @@
         }
       }
     ],
+    "social": "/projects/ev/og.jpg",
     "caseHtml": {
-      "en": "<p>Personal project. 2026. The code is public for viewing, with all rights reserved.</p>\n<h2>The problem</h2>\n<p>Voice assistants on the PC either live in the cloud or serve a single person. At home, two people share the same computer, and each one wants the assistant to remember their own preferences, play their own playlist and keep their conversations private. I also wanted something that could do real work on Windows, such as opening projects, finding files and driving the browser, without handing a language model a shell.</p>\n<h2>The solution</h2>\n<p>EV runs in the background and wakes up with &quot;Oye EV&quot;. Each person tells it who they are, and from then on it uses that profile&#39;s memory, permissions, browser profile and voice settings. Speech is recognized locally with Vosk and refined with a local whisper.cpp server, and answers are spoken with Piper or the Windows voices. A small Electron window shows what EV is doing.</p>\n<h2>My role</h2>\n<p>Sole developer, from the specification to the desktop window.</p>\n<ul>\n<li>Engine in TypeScript with providers for the language model, speech recognition, text to speech and search, each with a mock for tests</li>\n<li>Profiles, sessions and memory isolated per user in SQLite, plus a shared space only when someone asks for it</li>\n<li>Tool registry where every tool declares a risk level, and a permission manager with SAFE, NORMAL and AUTONOMOUS modes per user</li>\n<li>Voice pipeline with wake word, end of sentence detection, interruption and transcript cleanup tuned on real recordings</li>\n<li>Browser control of Brave over the Chrome DevTools Protocol for Spotify, YouTube, Gemini and ChatGPT</li>\n<li>File search on top of the Windows Search index, and launchers for VS Code and Antigravity that never use a shell</li>\n<li>Electron window and tray connected to the engine over a local channel protected by a session token</li>\n<li>Release work, moving every personal detail into a local configuration that stays out of git</li>\n</ul>\n<h2>Architecture</h2>\n<p><img src=\"/projects/ev/architecture.en.svg\" alt=\"Architecture diagram\" width=\"1200\" height=\"790\" loading=\"lazy\" decoding=\"async\"></p>\n<h2>Results</h2>\n<ul>\n<li>480 automated tests in 54 files, all with mock providers and neutral data</li>\n<li>Running on my own PC, set up for two people with separate profiles</li>\n<li>The language model cannot run commands, only request typed tools that go through permissions</li>\n<li>Audio never touches the disk, and wake word and transcription run on the PC</li>\n</ul>\n<h2>What I learned</h2>\n<p>Short wake words are hard. &quot;EV&quot; is easy to mishear, so the useful work was in tuning corrections from real transcripts and giving each profile its own list of misheard spellings. Keeping the model behind typed tools made the assistant both safer and easier to test.</p>\n",
-      "es": "<p>Proyecto personal. 2026. El código es público para consulta, con todos los derechos reservados.</p>\n<h2>El problema</h2>\n<p>Los asistentes de voz en la PC viven en la nube o atienden a una sola persona. En casa dos personas comparten la misma computadora, y cada una quiere que el asistente recuerde sus preferencias, ponga su playlist y mantenga privadas sus conversaciones. También quería algo que hiciera trabajo real en Windows, como abrir proyectos, encontrar archivos y manejar el navegador, sin darle una terminal a un modelo de lenguaje.</p>\n<h2>La solución</h2>\n<p>EV corre en segundo plano y se activa con &quot;Oye EV&quot;. Cada persona le dice quién es y desde ese momento usa la memoria, los permisos, el perfil de navegador y la voz de ese perfil. La voz se reconoce en la PC con Vosk y se afina con un servidor local de whisper.cpp, y las respuestas se dicen con Piper o con las voces de Windows. Una ventana pequeña en Electron muestra lo que EV está haciendo.</p>\n<h2>Mi rol</h2>\n<p>Desarrollador único, desde la especificación hasta la ventana de escritorio.</p>\n<ul>\n<li>Motor en TypeScript con proveedores para el modelo de lenguaje, el reconocimiento de voz, la síntesis de voz y la búsqueda, cada uno con su versión simulada para las pruebas</li>\n<li>Perfiles, sesiones y memoria aislada por usuario en SQLite, con un espacio compartido solo cuando alguien lo pide</li>\n<li>Registro de herramientas donde cada una declara su nivel de riesgo, y un gestor de permisos con modos SAFE, NORMAL y AUTONOMOUS por usuario</li>\n<li>Flujo de voz con palabra de activación, detección de fin de frase, interrupción y limpieza de transcripciones ajustada con grabaciones reales</li>\n<li>Control de Brave con el protocolo de Chrome DevTools para Spotify, YouTube, Gemini y ChatGPT</li>\n<li>Búsqueda de archivos sobre el índice de Windows Search, y lanzadores de VS Code y Antigravity que nunca usan una terminal</li>\n<li>Ventana y bandeja en Electron conectadas al motor por un canal local protegido con un token de sesión</li>\n<li>Preparación de la versión pública, con todos los datos personales movidos a una configuración local que no entra a git</li>\n</ul>\n<h2>Arquitectura</h2>\n<p><img src=\"/projects/ev/architecture.es.svg\" alt=\"Diagrama de arquitectura\" width=\"1200\" height=\"790\" loading=\"lazy\" decoding=\"async\"></p>\n<h2>Resultados</h2>\n<ul>\n<li>480 pruebas automáticas en 54 archivos, todas con proveedores simulados y datos neutros</li>\n<li>Funciona en mi PC, configurado para dos personas con perfiles separados</li>\n<li>El modelo de lenguaje no puede ejecutar comandos, solo pedir herramientas tipadas que pasan por los permisos</li>\n<li>El audio nunca se guarda en disco, y la activación y la transcripción corren en la PC</li>\n</ul>\n<h2>Lo que aprendí</h2>\n<p>Las palabras de activación cortas son difíciles. &quot;EV&quot; se confunde con facilidad, así que el trabajo útil estuvo en ajustar correcciones con transcripciones reales y en darle a cada perfil su propia lista de variantes mal escuchadas. Tener el modelo detrás de herramientas tipadas hizo que el asistente fuera más seguro y más fácil de probar.</p>\n"
+      "en": "<p>Personal project. 2026. The code is public for viewing, with all rights reserved.</p>\n<h2>Problem</h2>\n<p>Voice assistants on the PC either live in the cloud or serve a single person. At home, two people share the same computer, and each one wants the assistant to remember their own preferences, play their own playlist and keep their conversations private. I also wanted something that could do real work on Windows, such as opening projects, finding files and driving the browser, without handing a language model a shell.</p>\n<h2>Solution</h2>\n<p>EV runs in the background and wakes up with &quot;Oye EV&quot;. Each person tells it who they are, and from then on it uses that profile&#39;s memory, permissions, browser profile and voice settings. Speech is recognized locally with Vosk and refined with a local whisper.cpp server, and answers are spoken with Piper or the Windows voices. A small Electron window shows what EV is doing.</p>\n<h2>My role</h2>\n<p>Sole developer, from the specification to the desktop window.</p>\n<ul>\n<li>Engine in TypeScript with providers for the language model, speech recognition, text to speech and search, each with a mock for tests</li>\n<li>Profiles, sessions and memory isolated per user in SQLite, plus a shared space only when someone asks for it</li>\n<li>Tool registry where every tool declares a risk level, and a permission manager with SAFE, NORMAL and AUTONOMOUS modes per user</li>\n<li>Voice pipeline with wake word, end of sentence detection, interruption and transcript cleanup tuned on real recordings</li>\n<li>Browser control of Brave over the Chrome DevTools Protocol for Spotify, YouTube, Gemini and ChatGPT</li>\n<li>File search on top of the Windows Search index, and launchers for VS Code and Antigravity that never use a shell</li>\n<li>Electron window and tray connected to the engine over a local channel protected by a session token</li>\n<li>Release work, moving every personal detail into a local configuration that stays out of git</li>\n</ul>\n<h2>Architecture</h2>\n<p><img src=\"/projects/ev/architecture.en.svg\" alt=\"Architecture diagram\" width=\"1200\" height=\"790\" loading=\"lazy\" decoding=\"async\"></p>\n<h2>Outcome</h2>\n<ul>\n<li>480 automated tests in 54 files, all with mock providers and neutral data</li>\n<li>Running on my own PC, set up for two people with separate profiles</li>\n<li>The language model cannot run commands, only request typed tools that go through permissions</li>\n<li>Audio never touches the disk, and wake word and transcription run on the PC</li>\n</ul>\n<h2>What I learned</h2>\n<p>Short wake words are hard. &quot;EV&quot; is easy to mishear, so the useful work was in tuning corrections from real transcripts and giving each profile its own list of misheard spellings. Keeping the model behind typed tools made the assistant both safer and easier to test.</p>\n",
+      "es": "<p>Proyecto personal. 2026. El código es público para consulta, con todos los derechos reservados.</p>\n<h2>Problema</h2>\n<p>Los asistentes de voz en la PC viven en la nube o atienden a una sola persona. En casa dos personas comparten la misma computadora, y cada una quiere que el asistente recuerde sus preferencias, ponga su playlist y mantenga privadas sus conversaciones. También quería algo que hiciera trabajo real en Windows, como abrir proyectos, encontrar archivos y manejar el navegador, sin darle una terminal a un modelo de lenguaje.</p>\n<h2>Solución</h2>\n<p>EV corre en segundo plano y se activa con &quot;Oye EV&quot;. Cada persona le dice quién es y desde ese momento usa la memoria, los permisos, el perfil de navegador y la voz de ese perfil. La voz se reconoce en la PC con Vosk y se afina con un servidor local de whisper.cpp, y las respuestas se dicen con Piper o con las voces de Windows. Una ventana pequeña en Electron muestra lo que EV está haciendo.</p>\n<h2>Mi rol</h2>\n<p>Desarrollador único, desde la especificación hasta la ventana de escritorio.</p>\n<ul>\n<li>Motor en TypeScript con proveedores para el modelo de lenguaje, el reconocimiento de voz, la síntesis de voz y la búsqueda, cada uno con su versión simulada para las pruebas</li>\n<li>Perfiles, sesiones y memoria aislada por usuario en SQLite, con un espacio compartido solo cuando alguien lo pide</li>\n<li>Registro de herramientas donde cada una declara su nivel de riesgo, y un gestor de permisos con modos SAFE, NORMAL y AUTONOMOUS por usuario</li>\n<li>Flujo de voz con palabra de activación, detección de fin de frase, interrupción y limpieza de transcripciones ajustada con grabaciones reales</li>\n<li>Control de Brave con el protocolo de Chrome DevTools para Spotify, YouTube, Gemini y ChatGPT</li>\n<li>Búsqueda de archivos sobre el índice de Windows Search, y lanzadores de VS Code y Antigravity que nunca usan una terminal</li>\n<li>Ventana y bandeja en Electron conectadas al motor por un canal local protegido con un token de sesión</li>\n<li>Preparación de la versión pública, con todos los datos personales movidos a una configuración local que no entra a git</li>\n</ul>\n<h2>Arquitectura</h2>\n<p><img src=\"/projects/ev/architecture.es.svg\" alt=\"Diagrama de arquitectura\" width=\"1200\" height=\"790\" loading=\"lazy\" decoding=\"async\"></p>\n<h2>Resultado</h2>\n<ul>\n<li>480 pruebas automáticas en 54 archivos, todas con proveedores simulados y datos neutros</li>\n<li>Funciona en mi PC, configurado para dos personas con perfiles separados</li>\n<li>El modelo de lenguaje no puede ejecutar comandos, solo pedir herramientas tipadas que pasan por los permisos</li>\n<li>El audio nunca se guarda en disco, y la activación y la transcripción corren en la PC</li>\n</ul>\n<h2>Lo que aprendí</h2>\n<p>Las palabras de activación cortas son difíciles. &quot;EV&quot; se confunde con facilidad, así que el trabajo útil estuvo en ajustar correcciones con transcripciones reales y en darle a cada perfil su propia lista de variantes mal escuchadas. Tener el modelo detrás de herramientas tipadas hizo que el asistente fuera más seguro y más fácil de probar.</p>\n"
     }
   },
   {
@@ -452,6 +669,10 @@
     },
     "status": "ready",
     "year": 2026,
+    "proof": {
+      "en": "Game rules in plain Kotlin, covered by 46 unit tests",
+      "es": "Reglas del juego en Kotlin puro, cubiertas por 46 pruebas unitarias"
+    },
     "media": [
       {
         "src": "/projects/memorama/cover.webp",
@@ -504,9 +725,10 @@
         }
       }
     ],
+    "social": "/projects/memorama/og.jpg",
     "caseHtml": {
-      "en": "<p>Personal project that started as the final project of a mobile development course, built by a team of five. 2026. The code is public for viewing, with all rights reserved.</p>\n<h2>The problem</h2>\n<p>The course asked for a memory game with accounts, a timed solo mode with records, a local two player mode with rounds that grow in difficulty, and cards loaded from an API. Public image APIs made the game depend on the network and gave cards with no visual identity, and a board of 30 cards had to fit on a phone screen without scrolling.</p>\n<h2>The solution</h2>\n<p>Memorama uses an original deck of numbered cards from 2 to 20. The cards are served by an internal API. Retrofit calls <code>GET /api/cartas</code> and an OkHttp interceptor answers from a JSON catalog in the app assets, with the same status codes a real server would return. The game works offline and the client code stays the same as with a remote backend.</p>\n<p>Players sign up with email and password, play solo on three levels or face a friend in a seven round tournament on the same phone, and compare times on a leaderboard.</p>\n<h2>My part</h2>\n<p>Memorama was a class project for a team of five students. Every commit in the repository comes from my account, and following that history this is what I built.</p>\n<ul>\n<li>Game rules in plain Kotlin (<code>PartidaMemoria</code>, <code>ReglasJuego</code>) with no Android imports, so turns, pairs, moves and rounds are tested on the JVM</li>\n<li>A board layout engine that tries every column count and keeps the one that gives the largest card at a 3 by 4 ratio</li>\n<li>The internal card API with its interceptor, error handling and tests for every status code</li>\n<li>SQLite storage with users and records linked by a foreign key, a JOIN based top ten per level and a personal best query</li>\n<li>PBKDF2 password hashing with a random salt and constant time comparison, plus a session remembered until sign out</li>\n<li>A Material 3 theme taken from the deck colors, a difficulty bottom sheet with personal bests, 3D flips and a highlight for the active player</li>\n<li>The README, screenshots and gameplay GIF recorded on the Android emulator</li>\n</ul>\n<h2>Architecture</h2>\n<p>Three layers. The Activities render state and handle taps. The game layer holds the rules. The data layer owns the card repository, the internal API and SQLite. Each layer only talks to the one below it.</p>\n<h2>Results</h2>\n<ul>\n<li>46 unit tests in seven classes, all passing</li>\n<li>Full games of both modes played on an Android 8.0 emulator, the minimum supported version</li>\n<li>Boards of 6 to 30 cards fit on screen without scrolling</li>\n</ul>\n<h2>What I learned</h2>\n<p>Keeping the rules out of the Activities paid off twice. It made the logic easy to test, and it let the card source change from a public image API to the internal catalog without touching the interface.</p>\n",
-      "es": "<p>Proyecto personal que nació como proyecto final de un curso de desarrollo móvil, hecho por un equipo de cinco. 2026. El código es público para consulta, con todos los derechos reservados.</p>\n<h2>El problema</h2>\n<p>El curso pedía un juego de memoria con cuentas, un modo un jugador contra el reloj con récords, un modo local de dos jugadores con rondas cada vez más difíciles y cartas cargadas desde una API. Las APIs públicas de imágenes hacían que el juego dependiera de la red y daban cartas sin identidad visual, y un tablero de 30 cartas tenía que caber en la pantalla del teléfono sin desplazamiento.</p>\n<h2>La solución</h2>\n<p>Memorama usa un mazo propio de cartas numeradas del 2 al 20. Las cartas se sirven con una API interna. Retrofit llama a <code>GET /api/cartas</code> y un interceptor de OkHttp responde desde un catálogo JSON guardado en los assets de la app, con los mismos códigos que daría un servidor real. El juego funciona sin internet y el código del cliente queda igual que con un backend remoto.</p>\n<p>Cada jugador se registra con correo y contraseña, juega solo en tres niveles o se enfrenta a otra persona en un torneo de siete rondas en el mismo teléfono, y compara sus tiempos en la tabla de posiciones.</p>\n<h2>Mi parte</h2>\n<p>Memorama fue un proyecto de clase de un equipo de cinco estudiantes. Todos los commits del repositorio salen de mi cuenta y, según ese historial, esto es lo que construí.</p>\n<ul>\n<li>Reglas del juego en Kotlin puro (<code>PartidaMemoria</code>, <code>ReglasJuego</code>) sin dependencias de Android, así los turnos, parejas, movimientos y rondas se prueban en la JVM</li>\n<li>Un cálculo de tablero que prueba todas las columnas posibles y se queda con la que da la carta más grande en proporción 3 a 4</li>\n<li>La API interna de cartas con su interceptor, manejo de errores y pruebas para cada código de respuesta</li>\n<li>Almacenamiento en SQLite con usuarios y récords unidos por llave foránea, los diez mejores por nivel con un JOIN y una consulta del récord personal</li>\n<li>Contraseñas en hash PBKDF2 con sal aleatoria y comparación en tiempo constante, más una sesión que se recuerda hasta cerrarla</li>\n<li>Un tema Material 3 tomado de los colores del mazo, una hoja inferior para elegir dificultad con el récord personal, volteo 3D y resaltado del jugador en turno</li>\n<li>El README, las capturas y el GIF del juego grabados en el emulador de Android</li>\n</ul>\n<h2>Arquitectura</h2>\n<p>Tres capas. Las Activities muestran el estado y reciben los toques. La capa de juego guarda las reglas. La capa de datos maneja el repositorio de cartas, la API interna y SQLite. Cada capa solo habla con la de abajo.</p>\n<h2>Resultados</h2>\n<ul>\n<li>46 pruebas unitarias en siete clases, todas pasan</li>\n<li>Partidas completas de ambos modos jugadas en un emulador con Android 8.0, la versión mínima soportada</li>\n<li>Tableros de 6 a 30 cartas caben en pantalla sin desplazamiento</li>\n</ul>\n<h2>Lo que aprendí</h2>\n<p>Sacar las reglas de las Activities sirvió dos veces. Hizo la lógica fácil de probar y permitió cambiar el origen de las cartas, de una API pública de imágenes al catálogo interno, sin tocar la interfaz.</p>\n"
+      "en": "<p>Personal project that started as the final project of a mobile development course, built by a team of five. 2026. The code is public for viewing, with all rights reserved.</p>\n<h2>Problem</h2>\n<p>The course asked for a memory game with accounts, a timed solo mode with records, a local two player mode with rounds that grow in difficulty, and cards loaded from an API. Public image APIs made the game depend on the network and gave cards with no visual identity, and a board of 30 cards had to fit on a phone screen without scrolling.</p>\n<h2>Solution</h2>\n<p>Memorama uses an original deck of numbered cards from 2 to 20. The cards are served by an internal API. Retrofit calls <code>GET /api/cartas</code> and an OkHttp interceptor answers from a JSON catalog in the app assets, with the same status codes a real server would return. The game works offline and the client code stays the same as with a remote backend.</p>\n<p>Players sign up with email and password, play solo on three levels or face a friend in a seven round tournament on the same phone, and compare times on a leaderboard.</p>\n<h2>My role</h2>\n<p>Memorama was a class project for a team of five students. Every commit in the repository comes from my account, and following that history this is what I built.</p>\n<ul>\n<li>Game rules in plain Kotlin (<code>PartidaMemoria</code>, <code>ReglasJuego</code>) with no Android imports, so turns, pairs, moves and rounds are tested on the JVM</li>\n<li>A board layout engine that tries every column count and keeps the one that gives the largest card at a 3 by 4 ratio</li>\n<li>The internal card API with its interceptor, error handling and tests for every status code</li>\n<li>SQLite storage with users and records linked by a foreign key, a JOIN based top ten per level and a personal best query</li>\n<li>PBKDF2 password hashing with a random salt and constant time comparison, plus a session remembered until sign out</li>\n<li>A Material 3 theme taken from the deck colors, a difficulty bottom sheet with personal bests, 3D flips and a highlight for the active player</li>\n<li>The README, screenshots and gameplay GIF recorded on the Android emulator</li>\n</ul>\n<h2>Architecture</h2>\n<p>Three layers. The Activities render state and handle taps. The game layer holds the rules. The data layer owns the card repository, the internal API and SQLite. Each layer only talks to the one below it.</p>\n<h2>Outcome</h2>\n<ul>\n<li>46 unit tests in seven classes, all passing</li>\n<li>Full games of both modes played on an Android 8.0 emulator, the minimum supported version</li>\n<li>Boards of 6 to 30 cards fit on screen without scrolling</li>\n</ul>\n<h2>What I learned</h2>\n<p>Keeping the rules out of the Activities paid off twice. It made the logic easy to test, and it let the card source change from a public image API to the internal catalog without touching the interface.</p>\n",
+      "es": "<p>Proyecto personal que nació como proyecto final de un curso de desarrollo móvil, hecho por un equipo de cinco. 2026. El código es público para consulta, con todos los derechos reservados.</p>\n<h2>Problema</h2>\n<p>El curso pedía un juego de memoria con cuentas, un modo un jugador contra el reloj con récords, un modo local de dos jugadores con rondas cada vez más difíciles y cartas cargadas desde una API. Las APIs públicas de imágenes hacían que el juego dependiera de la red y daban cartas sin identidad visual, y un tablero de 30 cartas tenía que caber en la pantalla del teléfono sin desplazamiento.</p>\n<h2>Solución</h2>\n<p>Memorama usa un mazo propio de cartas numeradas del 2 al 20. Las cartas se sirven con una API interna. Retrofit llama a <code>GET /api/cartas</code> y un interceptor de OkHttp responde desde un catálogo JSON guardado en los assets de la app, con los mismos códigos que daría un servidor real. El juego funciona sin internet y el código del cliente queda igual que con un backend remoto.</p>\n<p>Cada jugador se registra con correo y contraseña, juega solo en tres niveles o se enfrenta a otra persona en un torneo de siete rondas en el mismo teléfono, y compara sus tiempos en la tabla de posiciones.</p>\n<h2>Mi rol</h2>\n<p>Memorama fue un proyecto de clase de un equipo de cinco estudiantes. Todos los commits del repositorio salen de mi cuenta y, según ese historial, esto es lo que construí.</p>\n<ul>\n<li>Reglas del juego en Kotlin puro (<code>PartidaMemoria</code>, <code>ReglasJuego</code>) sin dependencias de Android, así los turnos, parejas, movimientos y rondas se prueban en la JVM</li>\n<li>Un cálculo de tablero que prueba todas las columnas posibles y se queda con la que da la carta más grande en proporción 3 a 4</li>\n<li>La API interna de cartas con su interceptor, manejo de errores y pruebas para cada código de respuesta</li>\n<li>Almacenamiento en SQLite con usuarios y récords unidos por llave foránea, los diez mejores por nivel con un JOIN y una consulta del récord personal</li>\n<li>Contraseñas en hash PBKDF2 con sal aleatoria y comparación en tiempo constante, más una sesión que se recuerda hasta cerrarla</li>\n<li>Un tema Material 3 tomado de los colores del mazo, una hoja inferior para elegir dificultad con el récord personal, volteo 3D y resaltado del jugador en turno</li>\n<li>El README, las capturas y el GIF del juego grabados en el emulador de Android</li>\n</ul>\n<h2>Arquitectura</h2>\n<p>Tres capas. Las Activities muestran el estado y reciben los toques. La capa de juego guarda las reglas. La capa de datos maneja el repositorio de cartas, la API interna y SQLite. Cada capa solo habla con la de abajo.</p>\n<h2>Resultado</h2>\n<ul>\n<li>46 pruebas unitarias en siete clases, todas pasan</li>\n<li>Partidas completas de ambos modos jugadas en un emulador con Android 8.0, la versión mínima soportada</li>\n<li>Tableros de 6 a 30 cartas caben en pantalla sin desplazamiento</li>\n</ul>\n<h2>Lo que aprendí</h2>\n<p>Sacar las reglas de las Activities sirvió dos veces. Hizo la lógica fácil de probar y permitió cambiar el origen de las cartas, de una API pública de imágenes al catálogo interno, sin tocar la interfaz.</p>\n"
     }
   },
   {
@@ -569,6 +791,10 @@
     },
     "status": "ready",
     "year": 2025,
+    "proof": {
+      "en": "Dashboard, roles and permissions built by me",
+      "es": "Panel principal, roles y permisos hechos por mí"
+    },
     "media": [
       {
         "src": "/projects/muebleria-javafx/cover.webp",
@@ -580,7 +806,8 @@
           "es": "Panel principal de la aplicación de escritorio de la mueblería"
         }
       }
-    ]
+    ],
+    "social": "/projects/muebleria-javafx/og.jpg"
   },
   {
     "slug": "uso-website",
@@ -690,6 +917,10 @@
         }
       }
     },
+    "proof": {
+      "en": "Finished and redesigned on my own, with an interactive map of 18 campus places",
+      "es": "Terminado y rediseñado por mi cuenta, con un plano interactivo de 18 lugares"
+    },
     "media": [
       {
         "src": "/projects/uso-website/cover.webp",
@@ -761,6 +992,7 @@
           "es": "Cuatro vistas en el teléfono con el inicio, el explorador, el calendario y el plano"
         }
       }
-    ]
+    ],
+    "social": "/projects/uso-website/og.jpg"
   }
 ]

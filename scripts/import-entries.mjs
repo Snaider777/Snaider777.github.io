@@ -65,6 +65,16 @@ function inside(dir, name) {
   return p.startsWith(dir + sep) && existsSync(p) && statSync(p).isFile() ? p : null
 }
 
+/** Vista previa al compartir el caso. JPG de 1200x630, el tamaño que declara src/head.ts y que leen todas las redes. */
+async function importSocial(entry, dir) {
+  const { img: OUT_IMG, url } = target(entry)
+  const name = (entry.images ?? []).find((n) => IMAGE_EXT.has(extname(n).toLowerCase()))
+  const file = name && inside(dir, name)
+  if (!file) return undefined
+  await sharp(file).resize({ width: 1200, height: 630, fit: 'cover' }).flatten({ background: '#ffffff' }).jpeg({ quality: 82, mozjpeg: true }).toFile(join(OUT_IMG, entry.slug, 'og.jpg'))
+  return `${url}/${entry.slug}/og.jpg`
+}
+
 async function importImages(entry, dir) {
   const { img: OUT_IMG, url } = target(entry)
   for (const o of Object.values(OUT)) rmSync(join(o.img, entry.slug), { recursive: true, force: true })
@@ -183,6 +193,7 @@ async function main() {
     }
     seen.add(entry.slug)
     const media = await importImages(entry, dir)
+    const social = await importSocial(entry, dir)
     const caseHtml = importCase(entry, dir)
     const compare = importCompare(entry, media)
     out.push({
@@ -190,6 +201,7 @@ async function main() {
       links: entry.links ?? {},
       images: entry.images ?? [],
       media: compare ? media.filter((m) => m !== compare.before) : media,
+      ...(social ? { social } : {}),
       ...(caseHtml ? { caseHtml } : {}),
       compare,
     })

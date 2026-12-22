@@ -13,6 +13,9 @@ import { SectionHeading } from './SectionHeading'
 
 type Size = 'full' | 'half' | 'third'
 
+/** Último filtro elegido. Vive fuera del componente para seguir igual al volver de un caso de estudio. */
+let lastFilter: Category | 'all' = 'all'
+
 /**
  * Reparte las tarjetas para que ninguna fila quede coja: la primera ocupa todo el ancho,
  * luego van filas de dos y las demás en filas de tres.
@@ -78,6 +81,7 @@ function ProjectCard({ project, lang, size }: { project: Project; lang: Lang; si
           </h3>
           <p className={`mt-2.5 text-pretty text-muted-fg ${full ? 'text-lg' : ''}`}>{project.summary[lang]}</p>
         </div>
+        {project.proof && <p className="label text-pretty font-semibold">{project.proof[lang]}</p>}
         <StackList stack={project.stack} label={t.case.stack} lang={lang} max={full ? 8 : 4} />
         <div className="mt-auto flex flex-wrap items-center gap-x-5 text-[0.9375rem] font-semibold">
           <span className="inline-flex min-h-11 items-center gap-1.5 text-accent" aria-hidden="true">
@@ -102,7 +106,7 @@ function ProjectCard({ project, lang, size }: { project: Project; lang: Lang; si
 
 export function ProjectsSection({ lang }: { lang: Lang }) {
   const t = dict[lang]
-  const [filter, setFilter] = useState<Category | 'all'>('all')
+  const [filter, setFilter] = useState<Category | 'all'>(lastFilter)
   const present = useMemo(() => CATEGORIES.filter((c) => projects.some((p) => p.category === c)), [])
   const shown = filter === 'all' ? projects : projects.filter((p) => p.category === filter)
   const plan = layout(shown.length)
@@ -114,11 +118,12 @@ export function ProjectsSection({ lang }: { lang: Lang }) {
 
   function choose(id: Category | 'all') {
     if (id === filter) return
+    lastFilter = id
     withTransition('filter', () => flushSync(() => setFilter(id)))
   }
 
   return (
-    <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className="py-20 sm:py-28">
+    <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className="py-14 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading id="projects-title" title={t.projectsTitle} />
         <p data-reveal="" className="mt-5 max-w-2xl text-lg text-pretty text-muted-fg">
@@ -153,7 +158,7 @@ export function ProjectsSection({ lang }: { lang: Lang }) {
         {shown.length === 0 ? (
           <p className="mt-10 text-muted-fg">{t.noProjects}</p>
         ) : (
-          <ul role="list" className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-6">
+          <ul role="list" className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-6">
             {shown.map((p, i) => {
               const size = plan[i]
               const rowStart = plan.indexOf(size)

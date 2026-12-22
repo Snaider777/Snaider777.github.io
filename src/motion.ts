@@ -29,7 +29,7 @@ export function useReveal(path: string) {
           }
         },
         // El margen de arriba cuenta como visto lo que se saltó con un ancla o con la tecla Fin.
-        { rootMargin: '100000px 0px -8% 0px' },
+        { rootMargin: '100000px 0px 0px 0px' },
       )
       observer = io
       for (const el of document.querySelectorAll<HTMLElement>('[data-reveal], .prose-case > *')) {

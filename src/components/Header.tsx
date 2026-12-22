@@ -54,19 +54,21 @@ export function Header() {
     id,
     href: `${base}#${id}`,
     label: t.nav[id],
-    current: active === id ? ('location' as const) : undefined,
+    // Dentro de un caso de estudio se está en Proyectos, aunque no haya una sección cruzando la pantalla.
+    current:
+      route.name === 'project' ? (id === 'projects' ? ('true' as const) : undefined) : active === id ? ('location' as const) : undefined,
   }))
   const tool =
-    'inline-flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-md text-muted-fg transition-colors hover:bg-muted hover:text-fg'
+    'inline-flex h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md text-muted-fg transition-colors hover:bg-muted hover:text-fg'
 
   return (
     <header className="site-header sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur supports-[backdrop-filter]:bg-bg/80">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href={homePath(route.lang)} className="flex min-h-11 items-center gap-2.5 rounded-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
+        <Link href={homePath(route.lang)} onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-2.5 rounded-md">
           <span aria-hidden="true" className="display grid size-9 place-items-center rounded-md bg-accent-btn text-sm text-on-accent">
             SG
           </span>
-          <span className="title sr-only sm:not-sr-only">Snaider Granadino</span>
+          <span className="title sr-only sm:not-sr-only md:sr-only lg:not-sr-only">Snaider Granadino</span>
         </Link>
 
         <nav aria-label={t.mainNav} className="hidden md:block">
@@ -82,7 +84,14 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1">
-          <Link href={withLang(route, other)} hrefLang={other} lang={other} className={`${tool} px-3 text-sm font-semibold`}>
+          {/* Las secciones tienen el mismo id en los dos idiomas, así que se conserva el lugar de lectura. */}
+          <Link
+            href={withLang(route, other) + (active ? `#${active}` : '')}
+            hrefLang={other}
+            lang={other}
+            onClick={() => setOpen(false)}
+            className={`${tool} px-3 text-sm font-semibold`}
+          >
             {t.langShort}
             <span className="sr-only"> {t.langSwitch}</span>
           </Link>
@@ -104,10 +113,11 @@ export function Header() {
         </div>
       </div>
 
+      {/* Fuera del flujo, para que abrirlo no cambie el alto de la barra ni el destino de los enlaces. */}
       <nav
         id="mobile-nav"
         aria-label={t.mainNav}
-        className={`border-t border-border bg-bg md:hidden ${open ? 'menu-in block' : 'hidden'}`}
+        className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-y border-border bg-bg md:hidden ${open ? 'menu-in block' : 'hidden'}`}
       >
         <ul className="mx-auto flex max-w-6xl flex-col px-4 py-2">
           {links.map((l) => (

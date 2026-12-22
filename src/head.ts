@@ -27,12 +27,11 @@ export function headFor(route: Route): HeadData {
   if (route.name === 'project') {
     const p = findProject(route.slug)
     if (p) {
-      const cover = p.media[0]
       return {
         ...base,
         title: `${p.title[route.lang]}, Snaider Granadino`,
         description: p.summary[route.lang],
-        image: cover ? abs(cover.src) : base.image,
+        image: p.social ? abs(p.social) : base.image,
         type: 'article',
       }
     }

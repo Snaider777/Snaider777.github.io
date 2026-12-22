@@ -16,9 +16,11 @@ function Hero({ lang }: { lang: Lang }) {
   const otherLang = lang === 'en' ? 'es' : 'en'
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-x-16 gap-y-8 px-4 pt-10 pb-20 sm:px-6 sm:pt-14 lg:min-h-[min(46rem,calc(100svh-4rem))] lg:grid-cols-[1fr_auto] lg:py-16">
-        <div className="relative max-w-2xl">
-          <h1 id="hero-title" className="display text-[clamp(2.75rem,13vw,6.25rem)]">
+      {/* Apaga las curvas antes del borde para que no se corten en una línea recta. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-40 bg-linear-to-t from-bg to-transparent" />
+      <div className="mx-auto grid max-w-6xl items-center gap-x-16 gap-y-6 px-4 pt-6 pb-20 sm:gap-y-8 sm:px-6 sm:pt-14 short:grid-cols-[1fr_auto] short:pt-6 lg:min-h-[min(46rem,calc(100svh-4rem))] lg:grid-cols-[1fr_auto] lg:py-16">
+        <div className="relative max-w-2xl min-w-0">
+          <h1 id="hero-title" className="display text-[min(13vw,6.25rem)] short:text-[min(13vw,6.25rem,20vh)]">
             <span className="block overflow-hidden">
               <span className="enter-line block">Snaider</span>
             </span>{' '}
@@ -29,19 +31,26 @@ function Hero({ lang }: { lang: Lang }) {
             </span>
           </h1>
           <p className="enter-text title mt-5 text-xl text-accent sm:text-2xl">{profile.title[lang]}</p>
+          <p className="enter-text mt-3 inline-flex items-center gap-2.5 text-[0.9375rem] font-semibold text-ok">
+            <span className="relative flex size-2.5" aria-hidden="true">
+              <span className="beacon absolute inset-0 rounded-full bg-ok" />
+              <span className="relative size-2.5 rounded-full bg-ok" />
+            </span>
+            {t.available}
+          </p>
           <p className="enter-text mt-5 max-w-xl text-lg leading-relaxed text-pretty text-muted-fg">{profile.tagline[lang]}</p>
 
           <div className="enter mt-8 flex flex-wrap gap-3" style={order(2)}>
-            <a href={SITE.cv[lang]} className="btn btn-primary" download>
+            <a href={SITE.cv[lang]} className="btn btn-primary basis-full sm:basis-auto" download>
               <Download className="size-4" aria-hidden="true" />
               {t.downloadCv}
               <span className="sr-only"> ({lang === 'en' ? t.cvEn : t.cvEs}, PDF)</span>
             </a>
-            <a href={SITE.linkedin} className="btn btn-secondary" rel="me">
+            <a href={SITE.linkedin} className="btn btn-secondary flex-1 sm:flex-none" rel="me">
               <LinkedInIcon className="size-4" />
               LinkedIn
             </a>
-            <a href={SITE.github} className="btn btn-secondary" rel="me">
+            <a href={SITE.github} className="btn btn-secondary flex-1 sm:flex-none" rel="me">
               <GitHubIcon className="size-4" />
               GitHub
             </a>
@@ -57,33 +66,25 @@ function Hero({ lang }: { lang: Lang }) {
             </a>
           </p>
 
-          <ul role="list" className="enter mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]" style={order(4)}>
-            <li className="inline-flex items-center gap-2.5 font-semibold text-ok">
-              <span className="relative flex size-2.5" aria-hidden="true">
-                <span className="beacon absolute inset-0 rounded-full bg-ok" />
-                <span className="relative size-2.5 rounded-full bg-ok" />
-              </span>
-              {t.available}
-            </li>
-            <li className="inline-flex items-center gap-2 text-muted-fg">
-              <MapPin className="size-4" aria-hidden="true" />
-              {profile.location[lang]}
-            </li>
-          </ul>
+          <p className="enter mt-4 flex items-center gap-2 text-[0.9375rem] text-muted-fg" style={order(4)}>
+            <MapPin className="size-4" aria-hidden="true" />
+            {profile.location[lang]}
+          </p>
         </div>
 
         {/* La foto ocupa la cima del relieve. En móvil va antes del nombre solo a la vista. */}
-        <div className="relative -order-1 size-32 sm:size-44 lg:order-none lg:mr-6 lg:size-72">
+        <div className="relative -order-1 size-24 sm:size-44 short:order-none short:size-32 short:self-start lg:order-none lg:mr-6 lg:size-72">
           <div className="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[555.6%] -translate-x-1/2 -translate-y-1/2">
             <div className="hero-drift [mask-image:radial-gradient(closest-side,#000_40%,transparent)] lg:[mask-image:radial-gradient(farthest-side,#000_30%,transparent_92%)]">
               <ContourMap className="contour-load w-full" />
             </div>
           </div>
-          <picture>
+          {/* Hasta tableta el círculo es pequeño, así que se acerca el encuadre al rostro. */}
+          <picture className="enter-photo block size-full overflow-hidden rounded-full">
             <source
               type="image/webp"
               srcSet="/img/snaider-320.webp 320w, /img/snaider-400.webp 400w"
-              sizes="(min-width: 1024px) 288px, (min-width: 640px) 176px, 128px"
+              sizes="(min-width: 1024px) 288px, (min-width: 640px) 273px, 150px"
             />
             <img
               src="/img/snaider-400.jpg"
@@ -92,7 +93,7 @@ function Hero({ lang }: { lang: Lang }) {
               alt={t.photoAlt}
               fetchPriority="high"
               decoding="async"
-              className="enter-photo size-full rounded-full object-cover"
+              className="size-full origin-[52%_24%] object-cover max-lg:scale-[1.55]"
             />
           </picture>
         </div>
@@ -105,8 +106,8 @@ function About({ lang }: { lang: Lang }) {
   const t = dict[lang]
   const [lead, ...rest] = profile.about[lang]
   return (
-    <section id="about" tabIndex={-1} aria-labelledby="about-title" className="bg-card py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-12">
+    <section id="about" tabIndex={-1} aria-labelledby="about-title" className="bg-card py-14 sm:py-28">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-12">
         <div className="self-start lg:sticky lg:top-28">
           <SectionHeading id="about-title" title={t.aboutTitle} />
         </div>
@@ -128,7 +129,7 @@ function About({ lang }: { lang: Lang }) {
 function Experience({ lang }: { lang: Lang }) {
   const t = dict[lang]
   return (
-    <section id="experience" tabIndex={-1} aria-labelledby="experience-title" className="py-20 sm:py-28">
+    <section id="experience" tabIndex={-1} aria-labelledby="experience-title" className="py-14 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading id="experience-title" title={t.experienceTitle} />
 
@@ -157,7 +158,7 @@ function Experience({ lang }: { lang: Lang }) {
           </ol>
         </div>
 
-        <div className="mt-24 grid gap-14 lg:grid-cols-2 lg:gap-16">
+        <div className="mt-24 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
           <div>
             <h3 data-reveal="" className="title text-2xl sm:text-3xl">
               {t.educationTitle}
@@ -179,7 +180,7 @@ function Experience({ lang }: { lang: Lang }) {
             <ul role="list" className="mt-4">
               {certifications.map((c) => (
                 <li key={c.name.en} data-reveal="" data-kind="row" className="rule relative flex items-baseline justify-between gap-4 py-5">
-                  <span>
+                  <span className="min-w-0">
                     <span className="text-lg font-semibold">{c.name[lang]}</span>
                     <span className="text-muted-fg">, {c.issuer}</span>
                   </span>
@@ -197,10 +198,10 @@ function Experience({ lang }: { lang: Lang }) {
 function Skills({ lang }: { lang: Lang }) {
   const t = dict[lang]
   const rows = skills.map((g) => ({ name: g.group[lang], items: Array.isArray(g.items) ? g.items : g.items[lang] }))
-  const row = 'rule relative grid gap-x-8 gap-y-2 py-5 sm:grid-cols-[15rem_1fr] sm:items-baseline'
-  const itemList = 'flex flex-wrap gap-x-7 gap-y-1.5 text-xl font-medium sm:text-2xl sm:leading-snug'
+  const row = 'rule relative grid gap-x-8 gap-y-2 py-3.5 sm:grid-cols-[15rem_1fr] sm:items-baseline sm:py-5'
+  const itemList = 'flex flex-wrap gap-x-4 gap-y-1 font-medium sm:gap-x-7 sm:gap-y-1.5 sm:text-2xl sm:leading-snug'
   return (
-    <section id="skills" tabIndex={-1} aria-labelledby="skills-title" className="bg-card py-20 sm:py-28">
+    <section id="skills" tabIndex={-1} aria-labelledby="skills-title" className="bg-card py-14 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading id="skills-title" title={t.skillsTitle} />
         <div className="mt-10">
@@ -220,7 +221,7 @@ function Skills({ lang }: { lang: Lang }) {
               {spokenLanguages.map((l) => (
                 <li key={l.name.en}>
                   {l.name[lang]}
-                  <span className="text-lg font-normal text-muted-fg">, {l.level[lang]}</span>
+                  <span className="font-normal text-muted-fg sm:text-lg">, {l.level[lang]}</span>
                 </li>
               ))}
             </ul>
@@ -240,9 +241,9 @@ function Contact({ lang }: { lang: Lang }) {
       aria-labelledby="contact-title"
       data-reveal=""
       data-kind="map"
-      className="panel relative isolate overflow-hidden py-24 sm:py-32"
+      className="panel relative isolate overflow-hidden py-20 sm:py-32"
     >
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[100rem] -translate-x-1/3 -translate-y-1/2 lg:left-[78%] lg:-translate-x-1/2">
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[100rem] -translate-x-1/3 -translate-y-1/2 [mask-image:linear-gradient(to_right,transparent_8%,#000_42%)] lg:left-[78%] lg:-translate-x-1/2">
         <ContourMap className="w-full" />
       </div>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">

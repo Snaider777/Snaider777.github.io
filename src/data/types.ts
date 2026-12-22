@@ -50,6 +50,8 @@ export interface PortfolioEntry {
   year: number | string
   // Opcionales
   team?: Localized
+  /** Un dato comprobable del caso, para la tarjeta del inicio. */
+  proof?: Localized
   imageAlt?: Localized<string[]>
   case?: CaseDetails
   /** Lugar provisional mientras llega la entrada real. */
@@ -59,6 +61,8 @@ export interface PortfolioEntry {
 /** Entrada lista para mostrar. */
 export interface Project extends PortfolioEntry {
   media: ProjectImage[]
+  /** JPG de 1200x630 para la vista previa al compartir el caso. */
+  social?: string
   compare?: ProjectCompare
   /** HTML del caso de estudio en markdown, convertido al importar. */
   caseHtml?: Partial<Localized>
