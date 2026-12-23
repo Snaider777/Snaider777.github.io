@@ -216,7 +216,7 @@
         "Defined a weighted progress rule for the objective tree and compared it with the plan to flag what is at risk or late",
         "Finished every section of the menu, with tasks, users, roles, notifications, settings and a history that writes itself",
         "Built the objectives table with sorting, search, filters, editing inside the cell and undo, and turned each row into a card on phones",
-        "Covered the calculation and the saved data with 25 tests, and checked the main flows with the keyboard",
+        "Covered the calculation, the validation and the undo history with 49 tests, and checked the main flows with the keyboard",
         "In the original team version, built the login page, the private routes, the percentage calculation and the objective detail view"
       ],
       "es": [
@@ -224,7 +224,7 @@
         "Definí una regla de avance por peso para el árbol de objetivos y la comparé con el plan para marcar lo que está en riesgo o atrasado",
         "Terminé todas las secciones del menú, con tareas, usuarios, roles, notificaciones, ajustes y un historial que se escribe solo",
         "Construí la tabla de objetivos con orden, búsqueda, filtros, edición en la celda y deshacer, y en el teléfono cada fila es una ficha",
-        "Cubrí el cálculo y los datos guardados con 25 pruebas, y revisé los flujos principales con el teclado",
+        "Cubrí el cálculo, la validación y el historial de deshacer con 49 pruebas, y revisé los flujos principales con el teclado",
         "En la versión original del equipo, construí la página de inicio de sesión, las rutas privadas, el cálculo de porcentajes y la vista de detalle"
       ]
     },
@@ -245,7 +245,7 @@
     "imageAlt": {
       "en": [
         "Objectives table with the 68% total, a strip with the weight and progress of each objective, and rows with owner, progress and status",
-        "Strategy map with ten objectives in four perspectives and the chain of the laboratories objective highlighted",
+        "Panel with the five delays that cost the total the most points, and the start of the strategy map with causes and effects",
         "Detail of the first year dropout objective, at 64%, with its yearly progress against the plan, tasks and related objectives",
         "Tasks in progress grouped into overdue, next 14 days and later, each linked to its objective",
         "Three phone screens with the total, the objectives as cards and the detail of one objective",
@@ -254,7 +254,7 @@
       ],
       "es": [
         "Tabla de objetivos con el total de 68%, una franja con el peso y avance de cada objetivo, y filas con responsable, avance y estado",
-        "Mapa estratégico con diez objetivos en cuatro perspectivas y la cadena del objetivo de laboratorios resaltada",
+        "Panel con los cinco atrasos que más puntos le quitan al total, y el inicio del mapa estratégico con causas y efectos",
         "Detalle del objetivo de deserción del primer año, en 64%, con su avance anual contra el plan, tareas y objetivos relacionados",
         "Tareas en progreso agrupadas en vencidas, próximos 14 días y más adelante, cada una ligada a su objetivo",
         "Tres pantallas de teléfono con el total, los objetivos como fichas y el detalle de uno",
@@ -287,8 +287,8 @@
       }
     },
     "proof": {
-      "en": "Finished and redesigned on my own, with 25 automated tests",
-      "es": "Terminado y rediseñado por mi cuenta, con 25 pruebas automáticas"
+      "en": "Finished and redesigned on my own, with 49 automated tests",
+      "es": "Terminado y rediseñado por mi cuenta, con 49 pruebas automáticas"
     },
     "media": [
       {
@@ -307,8 +307,8 @@
         "width": 1600,
         "height": 900,
         "alt": {
-          "en": "Strategy map with ten objectives in four perspectives and the chain of the laboratories objective highlighted",
-          "es": "Mapa estratégico con diez objetivos en cuatro perspectivas y la cadena del objetivo de laboratorios resaltada"
+          "en": "Panel with the five delays that cost the total the most points, and the start of the strategy map with causes and effects",
+          "es": "Panel con los cinco atrasos que más puntos le quitan al total, y el inicio del mapa estratégico con causas y efectos"
         }
       },
       {
