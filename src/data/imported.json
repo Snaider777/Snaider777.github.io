@@ -361,8 +361,8 @@
       "es": "EV, asistente de voz multiusuario para Windows"
     },
     "summary": {
-      "en": "Local-first voice assistant that wakes with \"Oye EV\", recognizes who is speaking and keeps separate memory, permissions and browser profiles for each person.",
-      "es": "Asistente de voz local que se activa con \"Oye EV\", reconoce quién habla y mantiene memoria, permisos y perfiles de navegador separados para cada persona."
+      "en": "Local-first voice assistant that wakes with \"Oye EV\", answers out loud and keeps separate memory, permissions and browser profiles for each person at home.",
+      "es": "Asistente de voz local que se activa con \"Oye EV\", responde hablando y mantiene memoria, permisos y perfiles de navegador separados para cada persona de la casa."
     },
     "category": "personal",
     "code": "public",
@@ -374,6 +374,7 @@
       "TypeScript",
       "Node.js",
       "Electron",
+      "Three.js",
       "Zod",
       "SQLite (sql.js)",
       "Vosk",
@@ -386,18 +387,20 @@
     ],
     "highlights": {
       "en": [
+        "The language model can only request one of 60 typed tools, and every request goes through a permission gate",
+        "Text from web pages and files is treated as data, so a page cannot give orders to the assistant",
+        "Memory, notes, reminders and browser profile belong to one person, and switching hides late answers",
         "Voice loop with local wake word, whisper.cpp re-transcription and spoken answers that can be interrupted",
-        "Profiles with isolated memory, permissions and browser profiles, configured outside the code",
-        "Typed tool registry with risk levels so the language model never gets a shell",
-        "Brave automation for Spotify, Gemini and ChatGPT, plus file search on the Windows index",
-        "480 automated tests with mock providers and neutral data"
+        "Desktop window with an animated 3D orb that listens, thinks and speaks",
+        "1,718 automated tests that run on GitHub Actions with mock providers and neutral data"
       ],
       "es": [
+        "El modelo de lenguaje solo puede pedir una de 60 herramientas tipadas, y cada pedido pasa por un control de permisos",
+        "El texto de páginas y archivos se trata como datos, así que una página no puede darle órdenes al asistente",
+        "La memoria, las notas, los recordatorios y el perfil de navegador son de una sola persona, y al cambiar se ocultan las respuestas atrasadas",
         "Flujo de voz con activación local, retranscripción con whisper.cpp y respuestas habladas que se pueden interrumpir",
-        "Perfiles con memoria, permisos y perfiles de navegador aislados, configurados fuera del código",
-        "Registro de herramientas tipadas con niveles de riesgo para que el modelo de lenguaje nunca tenga una terminal",
-        "Automatización de Brave para Spotify, Gemini y ChatGPT, y búsqueda de archivos sobre el índice de Windows",
-        "480 pruebas automáticas con proveedores simulados y datos neutros"
+        "Ventana de escritorio con una esfera 3D animada que escucha, piensa y habla",
+        "1.718 pruebas automáticas que corren en GitHub Actions con proveedores simulados y datos neutros"
       ]
     },
     "links": {
@@ -408,8 +411,8 @@
     "images": [
       "cover.png",
       "demo.gif",
-      "conversation.png",
-      "commands.png",
+      "expanded.png",
+      "confirmation.png",
       "architecture.en.svg",
       "architecture.es.svg"
     ],
@@ -421,25 +424,25 @@
     "year": 2026,
     "imageAlt": {
       "en": [
-        "EV cover with the assistant orb",
+        "EV cover with the compact and expanded windows",
         "Animated demo of the EV desktop window during a conversation",
-        "EV window showing a conversation with the assistant",
-        "EV window listing the voice commands",
+        "Expanded EV window with a conversation, the tabs and the music controls",
+        "EV asking before it sends a file to the Recycle Bin",
         "EV architecture diagram",
         "EV architecture diagram in Spanish"
       ],
       "es": [
-        "Portada de EV con el orbe del asistente",
+        "Portada de EV con la ventana compacta y la ampliada",
         "Demostración animada de la ventana de EV durante una conversación",
-        "Ventana de EV con una conversación con el asistente",
-        "Ventana de EV con la lista de comandos de voz",
+        "Ventana ampliada de EV con una conversación, las pestañas y los controles de música",
+        "EV pregunta antes de enviar un archivo a la papelera",
         "Diagrama de arquitectura de EV en inglés",
         "Diagrama de arquitectura de EV"
       ]
     },
     "proof": {
-      "en": "Built on my own, with 480 automated tests",
-      "es": "Hecho por mi cuenta, con 480 pruebas automáticas"
+      "en": "Built on my own, with 1,718 automated tests",
+      "es": "Hecho por mi cuenta, con 1.718 pruebas automáticas"
     },
     "case": {
       "architecture": [
@@ -452,13 +455,13 @@
             "en": [
               "Vosk wake word",
               "whisper.cpp transcription",
-              "Speaker hint",
+              "Barge-in with \"EV, para\"",
               "Piper or Windows TTS"
             ],
             "es": [
               "Palabra de activación Vosk",
               "Transcripción whisper.cpp",
-              "Pista de hablante",
+              "Interrupción con \"EV, para\"",
               "Voz Piper o Windows"
             ]
           }
@@ -472,13 +475,13 @@
             "en": [
               "Profiles and sessions",
               "Assistant and planner",
-              "Permission manager",
+              "Permission gate",
               "LLM provider"
             ],
             "es": [
               "Perfiles y sesiones",
               "Asistente y planificador",
-              "Gestor de permisos",
+              "Control de permisos",
               "Proveedor de LLM"
             ]
           }
@@ -550,35 +553,35 @@
         "width": 1600,
         "height": 900,
         "alt": {
-          "en": "EV cover with the assistant orb",
-          "es": "Portada de EV con el orbe del asistente"
+          "en": "EV cover with the compact and expanded windows",
+          "es": "Portada de EV con la ventana compacta y la ampliada"
         }
       },
       {
-        "src": "/projects/ev/conversation.webp",
-        "srcSmall": "/projects/ev/conversation-800.webp",
-        "width": 840,
-        "height": 1440,
+        "src": "/projects/ev/expanded.webp",
+        "srcSmall": "/projects/ev/expanded-800.webp",
+        "width": 630,
+        "height": 1080,
         "alt": {
-          "en": "EV window showing a conversation with the assistant",
-          "es": "Ventana de EV con una conversación con el asistente"
+          "en": "Expanded EV window with a conversation, the tabs and the music controls",
+          "es": "Ventana ampliada de EV con una conversación, las pestañas y los controles de música"
         }
       },
       {
-        "src": "/projects/ev/commands.webp",
-        "srcSmall": "/projects/ev/commands-800.webp",
-        "width": 840,
-        "height": 1440,
+        "src": "/projects/ev/confirmation.webp",
+        "srcSmall": "/projects/ev/confirmation-800.webp",
+        "width": 630,
+        "height": 1080,
         "alt": {
-          "en": "EV window listing the voice commands",
-          "es": "Ventana de EV con la lista de comandos de voz"
+          "en": "EV asking before it sends a file to the Recycle Bin",
+          "es": "EV pregunta antes de enviar un archivo a la papelera"
         }
       }
     ],
     "social": "/projects/ev/og.jpg",
     "caseHtml": {
-      "en": "<p>Personal project. 2026. The code is public for viewing, with all rights reserved.</p>\n<h2>Problem</h2>\n<p>Voice assistants on the PC either live in the cloud or serve a single person. At home, two people share the same computer, and each one wants the assistant to remember their own preferences, play their own playlist and keep their conversations private. I also wanted something that could do real work on Windows, such as opening projects, finding files and driving the browser, without handing a language model a shell.</p>\n<h2>Solution</h2>\n<p>EV runs in the background and wakes up with &quot;Oye EV&quot;. Each person tells it who they are, and from then on it uses that profile&#39;s memory, permissions, browser profile and voice settings. Speech is recognized locally with Vosk and refined with a local whisper.cpp server, and answers are spoken with Piper or the Windows voices. A small Electron window shows what EV is doing.</p>\n<h2>My role</h2>\n<p>Sole developer, from the specification to the desktop window.</p>\n<ul>\n<li>Engine in TypeScript with providers for the language model, speech recognition, text to speech and search, each with a mock for tests</li>\n<li>Profiles, sessions and memory isolated per user in SQLite, plus a shared space only when someone asks for it</li>\n<li>Tool registry where every tool declares a risk level, and a permission manager with SAFE, NORMAL and AUTONOMOUS modes per user</li>\n<li>Voice pipeline with wake word, end of sentence detection, interruption and transcript cleanup tuned on real recordings</li>\n<li>Browser control of Brave over the Chrome DevTools Protocol for Spotify, YouTube, Gemini and ChatGPT</li>\n<li>File search on top of the Windows Search index, and launchers for VS Code and Antigravity that never use a shell</li>\n<li>Electron window and tray connected to the engine over a local channel protected by a session token</li>\n<li>Release work, moving every personal detail into a local configuration that stays out of git</li>\n</ul>\n<h2>Architecture</h2>\n<p><img src=\"/projects/ev/architecture.en.svg\" alt=\"Architecture diagram\" width=\"1200\" height=\"790\" loading=\"lazy\" decoding=\"async\"></p>\n<h2>Outcome</h2>\n<ul>\n<li>480 automated tests in 54 files, all with mock providers and neutral data</li>\n<li>Running on my own PC, set up for two people with separate profiles</li>\n<li>The language model cannot run commands, only request typed tools that go through permissions</li>\n<li>Audio never touches the disk, and wake word and transcription run on the PC</li>\n</ul>\n<h2>What I learned</h2>\n<p>Short wake words are hard. &quot;EV&quot; is easy to mishear, so the useful work was in tuning corrections from real transcripts and giving each profile its own list of misheard spellings. Keeping the model behind typed tools made the assistant both safer and easier to test.</p>\n",
-      "es": "<p>Proyecto personal. 2026. El código es público para consulta, con todos los derechos reservados.</p>\n<h2>Problema</h2>\n<p>Los asistentes de voz en la PC viven en la nube o atienden a una sola persona. En casa dos personas comparten la misma computadora, y cada una quiere que el asistente recuerde sus preferencias, ponga su playlist y mantenga privadas sus conversaciones. También quería algo que hiciera trabajo real en Windows, como abrir proyectos, encontrar archivos y manejar el navegador, sin darle una terminal a un modelo de lenguaje.</p>\n<h2>Solución</h2>\n<p>EV corre en segundo plano y se activa con &quot;Oye EV&quot;. Cada persona le dice quién es y desde ese momento usa la memoria, los permisos, el perfil de navegador y la voz de ese perfil. La voz se reconoce en la PC con Vosk y se afina con un servidor local de whisper.cpp, y las respuestas se dicen con Piper o con las voces de Windows. Una ventana pequeña en Electron muestra lo que EV está haciendo.</p>\n<h2>Mi rol</h2>\n<p>Desarrollador único, desde la especificación hasta la ventana de escritorio.</p>\n<ul>\n<li>Motor en TypeScript con proveedores para el modelo de lenguaje, el reconocimiento de voz, la síntesis de voz y la búsqueda, cada uno con su versión simulada para las pruebas</li>\n<li>Perfiles, sesiones y memoria aislada por usuario en SQLite, con un espacio compartido solo cuando alguien lo pide</li>\n<li>Registro de herramientas donde cada una declara su nivel de riesgo, y un gestor de permisos con modos SAFE, NORMAL y AUTONOMOUS por usuario</li>\n<li>Flujo de voz con palabra de activación, detección de fin de frase, interrupción y limpieza de transcripciones ajustada con grabaciones reales</li>\n<li>Control de Brave con el protocolo de Chrome DevTools para Spotify, YouTube, Gemini y ChatGPT</li>\n<li>Búsqueda de archivos sobre el índice de Windows Search, y lanzadores de VS Code y Antigravity que nunca usan una terminal</li>\n<li>Ventana y bandeja en Electron conectadas al motor por un canal local protegido con un token de sesión</li>\n<li>Preparación de la versión pública, con todos los datos personales movidos a una configuración local que no entra a git</li>\n</ul>\n<h2>Arquitectura</h2>\n<p><img src=\"/projects/ev/architecture.es.svg\" alt=\"Diagrama de arquitectura\" width=\"1200\" height=\"790\" loading=\"lazy\" decoding=\"async\"></p>\n<h2>Resultado</h2>\n<ul>\n<li>480 pruebas automáticas en 54 archivos, todas con proveedores simulados y datos neutros</li>\n<li>Funciona en mi PC, configurado para dos personas con perfiles separados</li>\n<li>El modelo de lenguaje no puede ejecutar comandos, solo pedir herramientas tipadas que pasan por los permisos</li>\n<li>El audio nunca se guarda en disco, y la activación y la transcripción corren en la PC</li>\n</ul>\n<h2>Lo que aprendí</h2>\n<p>Las palabras de activación cortas son difíciles. &quot;EV&quot; se confunde con facilidad, así que el trabajo útil estuvo en ajustar correcciones con transcripciones reales y en darle a cada perfil su propia lista de variantes mal escuchadas. Tener el modelo detrás de herramientas tipadas hizo que el asistente fuera más seguro y más fácil de probar.</p>\n"
+      "en": "<p>Personal project. 2026. The code is public for viewing, with all rights reserved.</p>\n<h2>Problem</h2>\n<p>Voice assistants on the PC either live in the cloud or serve a single person. At home, two people share the same computer, and each one wants the assistant to remember their own preferences, play their own playlist and keep their conversations private. I also wanted something that could do real work on Windows, such as opening projects, finding files and driving the browser, without handing a language model a shell.</p>\n<h2>Solution</h2>\n<p>EV runs in the background and wakes up with &quot;Oye EV&quot;. Each person tells it who they are, and from then on it uses that profile&#39;s memory, permissions, browser profile and voice settings. Speech is recognized locally with Vosk and refined with a local whisper.cpp server, and answers are spoken with Piper or the Windows voices. A small Electron window with an animated 3D orb shows whether EV is listening, thinking or speaking.</p>\n<p>The language model runs on the same PC with Ollama. It never touches the system, it only proposes. Every action goes through one gate that allows it, asks or refuses, according to its risk and the mode of that person. Whatever EV reads on a page or in a file comes in marked as external data, and while it is in the conversation every action needs a yes.</p>\n<h2>My role</h2>\n<p>Sole developer, from the specification to the desktop window.</p>\n<ul>\n<li>Engine in TypeScript with providers for the language model, speech recognition, text to speech and search, each with a mock for tests</li>\n<li>Profiles, sessions and memory isolated per user in SQLite, plus a shared space only when someone asks for it</li>\n<li>Registry of 60 tools where each one declares its risk level, and a single permission gate with SAFE, NORMAL and AUTONOMOUS modes per user</li>\n<li>Defenses against pages that try to give orders, against internal network addresses and against Git repositories prepared to run programs</li>\n<li>Voice pipeline with wake word, end of sentence detection, interruption and transcript cleanup, with the recognizer in its own process that restarts if it fails</li>\n<li>Browser control of Brave over the Chrome DevTools Protocol for Spotify, YouTube, Gemini and ChatGPT</li>\n<li>File search on top of the Windows Search index, and launchers for VS Code and Antigravity that never use a shell</li>\n<li>Electron window and tray, with light and dark themes and full keyboard use, connected to the engine over a local channel protected by a session token</li>\n<li>Release work, moving every personal detail into a local configuration that stays out of git</li>\n</ul>\n<h2>Architecture</h2>\n<p><img src=\"/projects/ev/architecture.en.svg\" alt=\"Architecture diagram\" width=\"1200\" height=\"790\" loading=\"lazy\" decoding=\"async\"></p>\n<h2>Outcome</h2>\n<ul>\n<li>1,718 automated tests in 89 files, which GitHub Actions runs on every change with mock providers and neutral data</li>\n<li>Running on my own PC, set up for two people with separate profiles</li>\n<li>The language model cannot run commands, only request typed tools that go through permissions</li>\n<li>Clear requests are solved by rules in under a second, without waiting for the model</li>\n<li>Audio never touches the disk, and wake word and transcription run on the PC</li>\n</ul>\n<h2>What I learned</h2>\n<p>Short wake words are hard. &quot;EV&quot; is easy to mishear, so the useful work was in tuning corrections from real transcripts and giving each profile its own list of misheard spellings. EV does not guess who is speaking either. Each person says it, because choosing the wrong profile would show private data.</p>\n<p>A small model sometimes says it did something that it never did. That is why the tools read the result back before confirming it, and EV corrects itself when the model claims an action it never requested. Keeping the model behind typed tools made the assistant both safer and easier to test.</p>\n",
+      "es": "<p>Proyecto personal. 2026. El código es público para consulta, con todos los derechos reservados.</p>\n<h2>Problema</h2>\n<p>Los asistentes de voz en la PC viven en la nube o atienden a una sola persona. En casa dos personas comparten la misma computadora, y cada una quiere que el asistente recuerde sus preferencias, ponga su playlist y mantenga privadas sus conversaciones. También quería algo que hiciera trabajo real en Windows, como abrir proyectos, encontrar archivos y manejar el navegador, sin darle una terminal a un modelo de lenguaje.</p>\n<h2>Solución</h2>\n<p>EV corre en segundo plano y se activa con &quot;Oye EV&quot;. Cada persona le dice quién es y desde ese momento usa la memoria, los permisos, el perfil de navegador y la voz de ese perfil. La voz se reconoce en la PC con Vosk y se afina con un servidor local de whisper.cpp, y las respuestas se dicen con Piper o con las voces de Windows. Una ventana pequeña en Electron, con una esfera 3D animada, muestra si EV escucha, piensa o habla.</p>\n<p>El modelo de lenguaje corre en la misma PC con Ollama. No toca el sistema, solo propone. Cada acción pasa por un control que la permite, la pregunta o la niega según el riesgo y el modo de la persona. Lo que EV lee en una página o en un archivo entra marcado como dato externo, y mientras está en la conversación toda acción necesita un sí.</p>\n<h2>Mi rol</h2>\n<p>Desarrollador único, desde la especificación hasta la ventana de escritorio.</p>\n<ul>\n<li>Motor en TypeScript con proveedores para el modelo de lenguaje, el reconocimiento de voz, la síntesis de voz y la búsqueda, cada uno con su versión simulada para las pruebas</li>\n<li>Perfiles, sesiones y memoria aislada por usuario en SQLite, con un espacio compartido solo cuando alguien lo pide</li>\n<li>Registro de 60 herramientas donde cada una declara su nivel de riesgo, y un solo control de permisos con modos SAFE, NORMAL y AUTONOMOUS por usuario</li>\n<li>Defensas contra páginas que intentan dar órdenes, contra direcciones internas de la red y contra repositorios de Git preparados para ejecutar programas</li>\n<li>Flujo de voz con palabra de activación, detección de fin de frase, interrupción y limpieza de transcripciones, con el reconocedor en un proceso aparte que se reinicia si falla</li>\n<li>Control de Brave con el protocolo de Chrome DevTools para Spotify, YouTube, Gemini y ChatGPT</li>\n<li>Búsqueda de archivos sobre el índice de Windows Search, y lanzadores de VS Code y Antigravity que nunca usan una terminal</li>\n<li>Ventana y bandeja en Electron, con temas claro y oscuro y uso completo por teclado, conectadas al motor por un canal local protegido con un token de sesión</li>\n<li>Preparación de la versión pública, con todos los datos personales movidos a una configuración local que no entra a git</li>\n</ul>\n<h2>Arquitectura</h2>\n<p><img src=\"/projects/ev/architecture.es.svg\" alt=\"Diagrama de arquitectura\" width=\"1200\" height=\"790\" loading=\"lazy\" decoding=\"async\"></p>\n<h2>Resultado</h2>\n<ul>\n<li>1.718 pruebas automáticas en 89 archivos, que GitHub Actions corre en cada cambio con proveedores simulados y datos neutros</li>\n<li>Funciona en mi PC, configurado para dos personas con perfiles separados</li>\n<li>El modelo de lenguaje no puede ejecutar comandos, solo pedir herramientas tipadas que pasan por los permisos</li>\n<li>Las órdenes claras se resuelven con reglas en menos de un segundo, sin esperar al modelo</li>\n<li>El audio nunca se guarda en disco, y la activación y la transcripción corren en la PC</li>\n</ul>\n<h2>Lo que aprendí</h2>\n<p>Las palabras de activación cortas son difíciles. &quot;EV&quot; se confunde con facilidad, así que el trabajo útil estuvo en ajustar correcciones con transcripciones reales y en darle a cada perfil su propia lista de variantes mal escuchadas. EV tampoco adivina quién habla. Cada persona lo dice, porque equivocarse de perfil mostraría datos privados.</p>\n<p>Un modelo pequeño a veces dice que hizo algo que no hizo. Por eso las herramientas leen el resultado antes de confirmarlo, y EV se corrige cuando el modelo presume una acción que nunca pidió. Tener el modelo detrás de herramientas tipadas hizo que el asistente fuera más seguro y más fácil de probar.</p>\n"
     }
   },
   {
